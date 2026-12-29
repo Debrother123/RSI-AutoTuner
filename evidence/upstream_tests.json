@@ -1,0 +1,40 @@
+{
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1"
+  },
+  "toy": {
+    "original_author_example": [
+      0,
+      2,
+      3
+    ],
+    "best_column_first": [
+      0
+    ],
+    "best_column_last": [
+      2,
+      0
+    ],
+    "adapted_positive_gain_counts_for_7_factorial_single_rows": {
+      "1": 4320,
+      "0": 720
+    }
+  },
+  "v3": {
+    "counts": {
+      "decisions": 36,
+      "high_lr_available": 36,
+      "references": 0
+    },
+    "lr_counts": {
+      "0.001": 27,
+      "0.0003": 9
+    },
+    "mlp_exclusions": {
+      "source_only": 28,
+      "disabled": 20
+    }
+  }
+}

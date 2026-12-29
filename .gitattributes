@@ -1,0 +1,4 @@
+# Preserve frozen study hashes and original log line endings on every checkout.
+* -text
+*.pt binary
+*.png binary

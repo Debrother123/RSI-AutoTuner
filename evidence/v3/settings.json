@@ -1,0 +1,77 @@
+{
+  "mode": "deepseek",
+  "feedback_version": 3,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "n_train": 10000,
+  "n_val": 2000,
+  "n_holdout": 0,
+  "decision_provider": "StudyAgent",
+  "source_sha256": {
+    "agent.py": "b2cbd17bc9645a41f82572ce073c43290b106c82f2d722f8aeffbb0912e48a1d",
+    "data.py": "ffdaff5887a0e4e343e2cb970d37553adc3820658436cdcc6edd4f52e332eb59",
+    "deepseek.py": "e9b4ba9ff4234869a46b21762ee388148a547215be144cdb2492e6054e7f2b77",
+    "experiment.py": "3fd6fc9cf5647becde538fc4d11d5fa8b7ac4631c239c8f6e7f831ded5cd9c8a",
+    "feedback.py": "2adc5d2b29fe022d5dc87b7ad9c91805f2692e7771af10139da86e455bf7157e",
+    "formal.py": "150215753632457a10c5caae1e9b87a3647b279a60881a7c455f6d9b3a37fc8b",
+    "plot.py": "8edba97d230596439ffecf6255d352fb3d1e8f3e5eb3c901d94370ad90b7f9fb",
+    "policy.py": "5e70b09300acdf6fd160e87f8d84d14c9c4722365c5487d3b953c94e5fde1fae",
+    "probes.py": "8ecd1c5d5206e3139818d5b6932bf629228627c1b9c916e903f7d96a52542083",
+    "protocol.py": "656787d2d31b1f448eda3a90449ecbbd262478cdec2940c283e38b43d7932e77",
+    "run.py": "8c79b5d87b4b70004f1aefe8e20da7ee3b32f2297054cce38138e88ea7384900",
+    "setup_deepseek.py": "c7c7ef0b4b41e364ce1e644b8349a15530a64714f560fe6139936c814d609d94",
+    "study_client.py": "ddb4354f60f9b86b5bebef336f8588dbb0ae912622c27e46387cb0ca4a49ee86",
+    "training.py": "71a8898a99ebd71620d71faa7e37b963eca83d3d53ba9c7b0b901beb93eb874f",
+    "verify.py": "648b2212ad392b3ad5b1b5271fb297ad764832cd3a73dffe4cdcbc978217fc08"
+  },
+  "evaluation": "fashion_mnist_test",
+  "epochs": 8,
+  "rounds": 5,
+  "batch": 64,
+  "initial": {
+    "lr": 0.001,
+    "dropout": 0.2,
+    "weight_decay": 0.001
+  },
+  "space": {
+    "lr": [
+      0.0003,
+      0.001,
+      0.003
+    ],
+    "dropout": [
+      0.0,
+      0.2,
+      0.4
+    ],
+    "weight_decay": [
+      0.0,
+      0.001,
+      0.01
+    ]
+  },
+  "python": "3.9.19",
+  "torch": "2.8.0+cu126",
+  "device": "cpu",
+  "threads": 4,
+  "llm_calls": null,
+  "tokens": null,
+  "api_options": {
+    "model": "deepseek-flash",
+    "max_tokens": 1000,
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "stream": false
+  },
+  "api_call_limit": 192,
+  "replay_only": false,
+  "protocol_sha256": "ef7daa9ae24c514686d956111c86bfa9280b080a4e3925774b546414e159126f"
+}

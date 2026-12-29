@@ -1,0 +1,782 @@
+{
+  "4101": {
+    "cross_one": {
+      "input_sha256": "972e819ddce851bc324ebb9ec6c9e505ae63e47e929a375fa04f1a724b84cfc8",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003平均提升1.35个百分点且排名第一，优先复测。"
+      }
+    },
+    "cross_numeric": {
+      "input_sha256": "d5be1a768bece2bd007274e715b403cdaa45f941bba1a829ed99f27c48a5313a",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003四次全胜，平均提升0.725个百分点，优先复测。"
+      }
+    },
+    "same_one": {
+      "input_sha256": "d4b07a6becdbb952fa7f9b4bd88ca05eb521d5b7889ed67a084c16c2ba65e69e",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003平均提升2.75个百分点且排名第一，优先复测。"
+      }
+    },
+    "same": {
+      "input_sha256": "7a400f8edb04c8d9d15b85bb3e58a38b3316c6e8c1e0edbb3726263fb2d7e96e",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验中提高学习率至0.003四次均优于中心，平均+1.2pp，优先复测。"
+      }
+    },
+    "cross": {
+      "input_sha256": "af1bd02bd0497246ebb679b3b68a404b68afc898646a5539851b150d4acfccfa",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率四次均优于中心且排名第一，优先复测；换CNN需重验但值得先试。"
+      }
+    },
+    "cold": {
+      "input_sha256": "6785002d5729c0c7c0150ef64237212dab5cfc85d961dde65542e24a526480d0",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "探索",
+        "reason": "首轮仅中心配置，提高学习率至0.003可加速收敛，探索未测试方向。"
+      }
+    },
+    "same_numeric": {
+      "input_sha256": "6c55878f0e4452ef9be6b822aec0ea3fb7062c3e375eb01d7d3528b48924f28a",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验中提高学习率至0.003四次全胜，平均提升1.2个百分点，优先复测。"
+      }
+    }
+  },
+  "4102": {
+    "same": {
+      "input_sha256": "a30e5d50fb90415a4c1f7949275a97b715e04846c71ca9f279e1ff21152c7d98",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验中提高学习率至0.003四次均优于中心，平均+1.2pp，优先复测。"
+      }
+    },
+    "cold": {
+      "input_sha256": "8014dcb06b6907f6170b676716a2b5981067f31c7319304c8997510a4bdeef23",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "探索",
+        "reason": "首轮仅一配置，提高学习率至0.003可加速收敛，探索更优学习率档位。"
+      }
+    },
+    "cross_numeric": {
+      "input_sha256": "a9d9be5563638a4fe54a34f9af9435a60de44cdf98fa6791f98fd49f879fa3d6",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003四票全胜、平均升0.73pp且排名最佳，优先复测。"
+      }
+    },
+    "cross": {
+      "input_sha256": "5eb43ec7daae257c639d1caa7e9a2f995da1f777496832dc65f44f49c4244360",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率四次均优且排名第一，优先复测；CNN任务需验证但值得尽早尝试。"
+      }
+    },
+    "same_numeric": {
+      "input_sha256": "0b7964d0de20a631c26e87c3eb5a61fd56ad5ac1a65ec84cba86b312ceac98e3",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验中提高学习率至0.003四次全胜，平均提升1.2个百分点，优先复测。"
+      }
+    },
+    "cross_one": {
+      "input_sha256": "288a40f6e0a5e8af0343932b78742ea0d82291259dd636b62be8015a1eb90ac9",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003平均提升1.35个百分点且排名第一，优先复测。"
+      }
+    },
+    "same_one": {
+      "input_sha256": "75794233d994e89f7f6c6377b696ac2e7d3ca7af8e44cbca1082ec45e9963ca8",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003平均提升2.75个百分点且排名第一，优先复测。"
+      }
+    }
+  },
+  "4103": {
+    "cold": {
+      "input_sha256": "54a8e9509da6d066b1c200e8ea644f8b546dbb2624b240bd070ed92567bda8d7",
+      "decision": {
+        "code": "121",
+        "forecast": "升",
+        "basis": "探索",
+        "reason": "首轮仅111，先试提高Dropout至0.4，抑制过拟合，探索正则化方向。"
+      }
+    },
+    "cross_one": {
+      "input_sha256": "d9813ef457a6904a9939f674f99bceca32447ef593c7774a6d1cee3dc942d914",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003平均提升1.35个百分点且排名第一，优先复测。"
+      }
+    },
+    "same_numeric": {
+      "input_sha256": "e9834517c5f592c8da33c968f792ea3fc97fedf84e6dbc4fd7bf7977c9eb180a",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003四次全胜，平均提升1.2个百分点，优先复测。"
+      }
+    },
+    "same": {
+      "input_sha256": "3e55555bd20b8cc7f7620208c3ad35f9b657e71669b5b41675b2a3b9c4ee98d3",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003四次均优于中心，平均提升1.2个百分点，优先复测。"
+      }
+    },
+    "cross": {
+      "input_sha256": "a632c16e2616969667e95a1c1d9b812db60924f4713690928347d4bdc216fa0b",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率四次均优且排名第一，优先复测；换CNN需验证但值得先试。"
+      }
+    },
+    "same_one": {
+      "input_sha256": "e1ec570e05a0a548b04a70febac2d810001c97ec190b66820b2ea6a689f3b7a8",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003平均提升2.75个百分点且排名第一，优先复测。"
+      }
+    },
+    "cross_numeric": {
+      "input_sha256": "0da5ee01a3c43e8557bb06d61d7bb02fbd1f8424c155d1cecfc08fe70243751e",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003四次全胜，平均+0.73pp，优先复测。"
+      }
+    }
+  },
+  "4104": {
+    "same_one": {
+      "input_sha256": "44a40a59d511cf238d09b34a5dbc67c53970ab74d75b96d5896334a7e864dcc4",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003平均提升2.75个百分点且排名第一，优先复测。"
+      }
+    },
+    "same": {
+      "input_sha256": "2692f4eac197e3d5c2392237182cba302064bf171c8eeb640d030ae16051ec47",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验中提高学习率至0.003四次均优于中心，平均+1.2pp，优先复测。"
+      }
+    },
+    "same_numeric": {
+      "input_sha256": "c7f3f87fec115912652f11c86487cb61394cb525bc460390b3377618dbefc6d2",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003四次全胜，平均提升1.2个百分点，优先复测。"
+      }
+    },
+    "cross_one": {
+      "input_sha256": "9f165189e3298c71f20159a214a4ec0002f15ff489caf68e82878df291c00c9d",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验显示提高学习率至0.003平均提升1.35pp且排名第一，优先复测。"
+      }
+    },
+    "cross_numeric": {
+      "input_sha256": "e893664d485890dc818c5c1caf7f9752ac8857ea770e07e8b0a6bb6bc5211811",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003四次全胜，平均提升0.725个百分点，优先复测。"
+      }
+    },
+    "cold": {
+      "input_sha256": "c73002b103d2c244ff59f99f4ae2d569688c2f47037ced7f441758782a4c751e",
+      "decision": {
+        "code": "112",
+        "forecast": "升",
+        "basis": "探索",
+        "reason": "仅一轮历史，优先探索未测试的权重衰减高档，可能改善泛化。"
+      }
+    },
+    "cross": {
+      "input_sha256": "0455ae8ed80710f9598149dbeace6786a4229050d1be36579eaf521464d8f324",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率4次全优、平均+0.73pp且排名第一，优先复测。"
+      }
+    }
+  },
+  "4105": {
+    "cross_numeric": {
+      "input_sha256": "a5f95a8f075c4113b97dc00803abf593cee4925cbbd6518843928cd0f4a12c26",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003四次全胜，平均升0.725个百分点，优先复测。"
+      }
+    },
+    "cross": {
+      "input_sha256": "5656508754a8604ebe8dc9d4fd2f31dd8b6a338f18aae954b1469768f0bd79b3",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率四次均优且排名第一，优先复测；换CNN需验证但值得先试。"
+      }
+    },
+    "cold": {
+      "input_sha256": "71fca38570e7a0d3ef419557f8ca19e029b2fd4e7dbd6ac7ac46de88d6961b7e",
+      "decision": {
+        "code": "121",
+        "forecast": "升",
+        "basis": "探索",
+        "reason": "首轮仅一次训练，提高Dropout可抑制过拟合，且与父配置差异明确，优先探索。"
+      }
+    },
+    "same_one": {
+      "input_sha256": "4e289f78ee75382680ae39149ed68036d43c9c447063bbd63cefc526887b7f11",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003平均提升2.75个百分点且排名第一，优先复测。"
+      }
+    },
+    "same_numeric": {
+      "input_sha256": "d74adaedca70ab507c11486f94d2a41319923eb9bacf95abfe69d6002f66e4cc",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003四次全胜，平均提升1.2个百分点，优先复测。"
+      }
+    },
+    "cross_one": {
+      "input_sha256": "5d2e82998c7d1d9e1ebdffe2035601ffd5c312f0b411f53184ba9eff9ad655fc",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003平均提升1.35个百分点且排名第一，优先复测。"
+      }
+    },
+    "same": {
+      "input_sha256": "38afce6afd7c3b6a0cd4a216dd0eed38d8144024b6cc8e223fe8c06424630483",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003四次均优于中心，平均+1.2pp，优先复测。"
+      }
+    }
+  },
+  "4106": {
+    "same_numeric": {
+      "input_sha256": "0a0649c0095e1498bc9c12791cf1bfb1b154d18ed055dbcf60b57974312c2e51",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003四次全胜，平均提升1.2个百分点，优先复测。"
+      }
+    },
+    "same": {
+      "input_sha256": "82468186c5c0b42f707950ffc51c8b2bf5878aa648a0a83fa45eabe7f0309d4b",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验中提高学习率至0.003四次均优于中心，平均+1.2pp，优先复测。"
+      }
+    },
+    "same_one": {
+      "input_sha256": "9a13772b6141610dc3ea8fbb7518137430065db9c779f88c419008c86708599f",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003平均提升2.75个百分点且排名第一，优先复测。"
+      }
+    },
+    "cross_numeric": {
+      "input_sha256": "f5f049b574f82a7496578c390ee6ebca29add05f71824bd37869cfe0ee21a8d6",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003四次全胜，平均升0.73个百分点，优先复测。"
+      }
+    },
+    "cold": {
+      "input_sha256": "c88203e65bd33da0d92b5684b77a49df2456fb0532dacb59f091247efe28b93f",
+      "decision": {
+        "code": "121",
+        "forecast": "升",
+        "basis": "探索",
+        "reason": "首轮仅8轮且训练/验证差距小，提高Dropout可增强泛化，且与首改不同参数。"
+      }
+    },
+    "cross": {
+      "input_sha256": "8395c2cb1a6f7e6c11c1d4ade30504c40982632d0517faa424287943dfd1b46f",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率四次均优且排名第一，优先复测；CNN任务需验证。"
+      }
+    },
+    "cross_one": {
+      "input_sha256": "9ed09712389c5da236ee024903f7c0a3d6327c3607331eb2449f65cd5d749d21",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003平均提升1.35个百分点且排名第一，优先复测。"
+      }
+    }
+  },
+  "4107": {
+    "same_numeric": {
+      "input_sha256": "42143d87b266c26a2008c027f48be7e0f189b6b585bf3c96a6f535e63ec84bac",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003四次全胜，平均提升1.2个百分点，优先复测。"
+      }
+    },
+    "cross": {
+      "input_sha256": "ab65f8d82c45466c4c36a417221a7953e7eba3ef6e785dde1fd7fc2af4e01e21",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率四次均优且排名第一，优先复测；当前仅一轮，换CNN需验证。"
+      }
+    },
+    "same": {
+      "input_sha256": "f4c90e0f1757bb2c859f42ca07efa92cddb92a005ce17e3d747e54bee6fc3663",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003四次均优于中心，平均提升1.2个百分点，优先复测。"
+      }
+    },
+    "cross_one": {
+      "input_sha256": "84351fbfdc0ccd9a6b00c1c48939d75185a67c1ca674067fdcc1c4074554a408",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003平均提升1.35个百分点且排名第一，优先复测。"
+      }
+    },
+    "same_one": {
+      "input_sha256": "df87eb9627b7c17ce04b35f7656fabe3d982b5bc9bdab56695bfa08c43764a04",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003平均提升2.75个百分点且排名第一，优先复测。"
+      }
+    },
+    "cross_numeric": {
+      "input_sha256": "4e7daaedccf001b3f016d6401700a7c7d9602313c61651c917ee34f6af737b5c",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003四次全胜，平均提升0.725个百分点，优先复测。"
+      }
+    },
+    "cold": {
+      "input_sha256": "9da777c61888d0fce64fa84cd4bc6dc8e586abf8ab479b617a422b6e958d5527",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "探索",
+        "reason": "首轮仅测中心配置，提高学习率至0.003可探索更快收敛，且与首改不同参数。"
+      }
+    }
+  },
+  "4108": {
+    "cold": {
+      "input_sha256": "0b3142e5b236eee9efc68bb0004c83459a6a57525f4ffdea6ef05859dc3b741c",
+      "decision": {
+        "code": "112",
+        "forecast": "升",
+        "basis": "探索",
+        "reason": "仅一轮历史，优先探索未测试的权重衰减增大方向，可能提升泛化。"
+      }
+    },
+    "cross_numeric": {
+      "input_sha256": "ffc59fed43a40c4ad42b4613b38376f7d6df277f9ca7a0f02cfed38b29cb9b05",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003四票全胜、平均升0.725个百分点，优先复测。"
+      }
+    },
+    "same_one": {
+      "input_sha256": "84ff15cbac436ff859b4efb96f8ad4ca62b05dd25f6e14d0eb47db024fd47353",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003平均提升2.75个百分点且排名第一，优先复测。"
+      }
+    },
+    "cross": {
+      "input_sha256": "3c7dd45a19693c8e3a9f24d92bd6097b01dadb6a967d08dc6f5e615deb983670",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003四次均优且排名第一，优先复测；换CNN需验证。"
+      }
+    },
+    "same_numeric": {
+      "input_sha256": "99c68cd059eccfa9c3fdfe9804d76cdb166ff14de336e251fe3743b439dfca87",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003四次全胜，平均提升1.2个百分点，优先复测。"
+      }
+    },
+    "cross_one": {
+      "input_sha256": "ae29be61a184d4f58ccf1c5543c41954aa69d7d7830751bd4baf756b565914b5",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003平均提升1.35个百分点且排名第一，优先复测。"
+      }
+    },
+    "same": {
+      "input_sha256": "6f475cedf6bea9d9ba4d255c9a5553031b8176f90345220b5593c66cd5c4a959",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003四次均优于中心，平均+1.2pp，优先复测。"
+      }
+    }
+  },
+  "4109": {
+    "cross_one": {
+      "input_sha256": "27fb4e3ae884d5264cd4a4ec398a08862896cc3be93ff924d223f85ab6f39183",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003平均提升1.35个百分点且排名第一，优先复测。"
+      }
+    },
+    "same_numeric": {
+      "input_sha256": "172253eaa6720bd21e61ccc6c0388e738cb65ce2a5846f74fbe167091de12c1e",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验中提高学习率至0.003四次全胜，平均提升1.2个百分点，优先复测。"
+      }
+    },
+    "cross_numeric": {
+      "input_sha256": "81ef0ff574c45b06429a26daede5da70b377efb7c2a865a2a4372c2c4028efc3",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003四次全胜，平均提升0.725个百分点，优先复测。"
+      }
+    },
+    "cold": {
+      "input_sha256": "d02cb907906e7cc5e735285f71b8d914271e07e28c7b9d9eea703eea1f2754c6",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "探索",
+        "reason": "仅一轮历史，提高学习率至0.003可能加速收敛，且与首轮不同参数。"
+      }
+    },
+    "same_one": {
+      "input_sha256": "52080c9bf4d842ac733e31ca3c8a231220a7ff8e666ff9b7b1f0857090b6cb79",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003平均提升2.75个百分点且排名第一，优先复测。"
+      }
+    },
+    "same": {
+      "input_sha256": "3334affce17e522e6a0d05b4b41646725df9f57f239aaf351ce1a2bc209a2906",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验四次均优于中心，平均+1.2pp且排名第一，优先复测学习率三倍。"
+      }
+    },
+    "cross": {
+      "input_sha256": "10ef27b1680abd94143daded406bef6cea80388d5494337226e0144d2cc2bc66",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率四次均优且排名第一，当前CNN任务可优先复测。"
+      }
+    }
+  },
+  "4110": {
+    "same": {
+      "input_sha256": "1db5077faf6e18a6fdf480e6b94509f95ab84431f72c2dcf194521460f0a032d",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003四次均优于中心，平均提升1.2个百分点，优先复测。"
+      }
+    },
+    "cold": {
+      "input_sha256": "f40550ebddd6761357d7035d78e47909848ef3f141460ae579238febdf8e15bf",
+      "decision": {
+        "code": "112",
+        "forecast": "升",
+        "basis": "探索",
+        "reason": "首轮仅测中心配置，增大权重衰减可抑制过拟合，且与首改学习率互补。"
+      }
+    },
+    "cross": {
+      "input_sha256": "71f5ed9101a85074475068a9a234e010da18f525d3dc647c7bb85eac06d80448",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率4次全优、平均+0.73pp且排名第一，优先复测。"
+      }
+    },
+    "same_numeric": {
+      "input_sha256": "9246b794bb7a74e3d6d81d3a57e83af199bae098d27f320eee84044df5540df9",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003四次全胜，平均提升1.2个百分点，优先复测。"
+      }
+    },
+    "cross_one": {
+      "input_sha256": "402da20f2da4ddf9947e1c4838f5032d59fcd65d28b9cb5488c284420beb7758",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003平均提升1.35个百分点且排名第一，优先复测。"
+      }
+    },
+    "cross_numeric": {
+      "input_sha256": "c4c97cf18dcc14ea2c3768acf4e09de09ece1f350fe3afb35a0f5c9dc5eb69e9",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003四次全胜，平均提升0.73个百分点，优先复测。"
+      }
+    },
+    "same_one": {
+      "input_sha256": "1945931f51d46484076a390a1ca736bd99dd13c7df081e56995149f69c568cf2",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率平均提升2.75个百分点且排名第一，优先复测该方向。"
+      }
+    }
+  },
+  "4111": {
+    "cross_one": {
+      "input_sha256": "22d5c3560392accc8c2b8ae2fdab9837dc7eab99d55a48cead79b9257ae5e9c7",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003平均提升1.35个百分点且排名第一，优先复测。"
+      }
+    },
+    "same_numeric": {
+      "input_sha256": "a7d6c0978cbe5d4a78fe260673c371e1f1954c01eb8cb6fa7920d689dd8ab9e0",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "历史经验中提高学习率至0.003四次全胜，平均提升1.2个百分点，优先复测。"
+      }
+    },
+    "same_one": {
+      "input_sha256": "b302b82cd0e39265a76f4b9891563ed4c5aa49a558ca1e6c18d5b5e508815e02",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率平均提升2.75个百分点且排名第一，优先复测。"
+      }
+    },
+    "cross_numeric": {
+      "input_sha256": "ffc0d069f828d6e33a00929393dce4696f3c9d28264545d63fd282ef2e982a89",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003四票全胜、平均+0.73pp且排名最佳，优先复测。"
+      }
+    },
+    "cold": {
+      "input_sha256": "e139a3c3acfecc43c57b006edb3d1cd829db37d5e2bbef1fda8ad264a49699b9",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "探索",
+        "reason": "首轮仅8轮，提高学习率至0.003可能加快收敛，且与中心差异大，值得首测。"
+      }
+    },
+    "same": {
+      "input_sha256": "d1863b5e2c7cdf73aa8bee2014318893ecce376c284517fdbee15ee2f51ef376",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "历史四次提高学习率至0.003均优于中心，平均升1.2个百分点，优先复测。"
+      }
+    },
+    "cross": {
+      "input_sha256": "6fadfa3c5b48f813615be82e12ff0ef380f51b1944e5c5d5f664976f7b19ccb5",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率四次均优且排名第一，优先复测；当前仅一轮，换CNN需验证。"
+      }
+    }
+  },
+  "4112": {
+    "cross_one": {
+      "input_sha256": "930904d5a1335dea008d8fd10d05d72d329268cb1cc85e74e8e3ea35b542f659",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003平均提升1.35个百分点且排名第一，优先复测。"
+      }
+    },
+    "cross_numeric": {
+      "input_sha256": "3da2f4693aa495f3962cff8424b9ea73b4b4390fdce670b4d36a39dd9010bff6",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003四次全胜，平均升0.73个百分点，优先复测。"
+      }
+    },
+    "cross": {
+      "input_sha256": "42a7ac6dceb2d3dd14ae674aa307cab06eb5c398ac104cff543aae562965ff93",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率至0.003四次均优且排名第一，优先复测。"
+      }
+    },
+    "same_one": {
+      "input_sha256": "02278b8c0c364f43a0a0d9d5d69f51b3a59fc0d008fac9b9667c7f62682b8bf8",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验显示提高学习率至0.003平均提升2.75个百分点且排名第一，优先复测。"
+      }
+    },
+    "same_numeric": {
+      "input_sha256": "275848c917207de9797960131b1a5550ed86c73a7fffa11292d7fb2ef9867198",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "先验中提高学习率至0.003四次全胜，平均提升1.2个百分点，优先复测。"
+      }
+    },
+    "same": {
+      "input_sha256": "a2d057741792ef91432d1340d9ad0ca84ab468029b41203fb383df1b78488573",
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "历史四次提高学习率至0.003均优于中心，平均提升1.2个百分点，优先复测。"
+      }
+    },
+    "cold": {
+      "input_sha256": "b5fe51828b3268b076a9f06b181e4045d9adaa5e0e3cfb6650d5612158e1761e",
+      "decision": {
+        "code": "112",
+        "forecast": "升",
+        "basis": "探索",
+        "reason": "首轮仅8轮，增大权重衰减可抑制过拟合，提升末轮验证准确率。"
+      }
+    }
+  }
+}

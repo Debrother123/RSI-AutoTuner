@@ -1,0 +1,32 @@
+{
+  "cases": 25659,
+  "rejected_invalid": 10,
+  "positive_gain_portfolio_lengths": {
+    "single_permutations": {
+      "1": 4320,
+      "0": 720
+    },
+    "single_ternary": {
+      "0": 794,
+      "1": 1393
+    },
+    "binary_pairs": {
+      "0": 4225,
+      "1": 11557,
+      "2": 602
+    },
+    "mixed_multirow": {
+      "2": 893,
+      "3": 587,
+      "1": 416,
+      "4": 127,
+      "0": 17,
+      "5": 8
+    }
+  },
+  "source_hashes": {
+    "learner.py": "5ab35fc6ba9f2578fa18c2ae24883ec14cc1ecc9f66716b5b8f199ea18b0d3f9",
+    "design.py": "db04e733288ef73450a1ae7ce78674f53689a5db4a3ba5a0e5134228ac9d5c20",
+    "loop.py": "389744ea348c3a101f7f05b62976b4274b09e38000c861e7d17847211a26c8ae"
+  }
+}

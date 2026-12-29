@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.work/
+data/
+scratch*/
+my-run*/
+dist/

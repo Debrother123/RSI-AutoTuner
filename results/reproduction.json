@@ -1,0 +1,33 @@
+{
+  "mode": "offline_retraining",
+  "new_http_calls": 0,
+  "archived_replies_replayed": 559,
+  "archived_replies_excluded": 4,
+  "fits": 380,
+  "epochs": 3040,
+  "target_weights": 324,
+  "locked_weights": 148,
+  "plans": 228,
+  "matched_files": [
+    "banks",
+    "selected",
+    "probes",
+    "controls",
+    "evaluation",
+    "runs/4101",
+    "runs/4102",
+    "runs/4103",
+    "runs/4104",
+    "runs/4105",
+    "runs/4106",
+    "runs/4107",
+    "runs/4108",
+    "runs/4109",
+    "runs/4110",
+    "runs/4111",
+    "runs/4112"
+  ],
+  "identical_table_without_seconds_sha256": "e857a232b95258bbe2bba608f177bd9d2299b2197595c7e6176dfd7a3356143c",
+  "identical_winners_and_probabilities_sha256": "c7a267eb9f5d5961132492b0fe62c2c125174976f4191f2d20b48026dd1ae6dc",
+  "identical_holdout_sha256": "fb51e8ed77afd5e6385042b3e623d593c78940fac70b8aba35def06d2a23758c"
+}

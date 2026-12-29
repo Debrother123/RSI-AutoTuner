@@ -1,0 +1,3239 @@
+{
+  "v3": [
+    {
+      "round": 1,
+      "code": "111",
+      "config": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "weight_decay": 0.001
+      },
+      "correct": 1747,
+      "val_acc": 0.8735,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0077813077926636,
+          "train_acc": 0.6279,
+          "val_loss": 0.5930330495834351,
+          "val_acc": 0.768
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6165615776062011,
+          "train_acc": 0.7675,
+          "val_loss": 0.5426470694541932,
+          "val_acc": 0.799
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5484234861373901,
+          "train_acc": 0.7974,
+          "val_loss": 0.4635931506156921,
+          "val_acc": 0.8315
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.48730287971496583,
+          "train_acc": 0.8186,
+          "val_loss": 0.4265609815120697,
+          "val_acc": 0.8455
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4502562974452972,
+          "train_acc": 0.8368,
+          "val_loss": 0.39617491960525514,
+          "val_acc": 0.858
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.4165920353412628,
+          "train_acc": 0.8483,
+          "val_loss": 0.3820699830055237,
+          "val_acc": 0.8585
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3973112372875214,
+          "train_acc": 0.8542,
+          "val_loss": 0.384141294926405,
+          "val_acc": 0.8605
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3657015780687332,
+          "train_acc": 0.8648,
+          "val_loss": 0.36644821405410766,
+          "val_acc": 0.8735
+        }
+      ],
+      "decision": null,
+      "parent": null,
+      "delta": null
+    },
+    {
+      "round": 2,
+      "code": "112",
+      "config": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "weight_decay": 0.01
+      },
+      "correct": 1735,
+      "val_acc": 0.8675,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0067584356307984,
+          "train_acc": 0.6298,
+          "val_loss": 0.5945134041309357,
+          "val_acc": 0.768
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6191812353134155,
+          "train_acc": 0.7663,
+          "val_loss": 0.5402332513332367,
+          "val_acc": 0.798
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5502000906467438,
+          "train_acc": 0.7961,
+          "val_loss": 0.46934047186374667,
+          "val_acc": 0.818
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.49308918714523314,
+          "train_acc": 0.8183,
+          "val_loss": 0.429249450981617,
+          "val_acc": 0.8435
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4570999175071716,
+          "train_acc": 0.8368,
+          "val_loss": 0.3996386394500732,
+          "val_acc": 0.856
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.42271206216812135,
+          "train_acc": 0.8442,
+          "val_loss": 0.3876696107387543,
+          "val_acc": 0.8615
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.40209690413475035,
+          "train_acc": 0.8576,
+          "val_loss": 0.3891683923900127,
+          "val_acc": 0.8525
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3732139467000961,
+          "train_acc": 0.8611,
+          "val_loss": 0.36257229483127595,
+          "val_acc": 0.8675
+        }
+      ],
+      "decision": {
+        "config": {
+          "lr": 0.001,
+          "dropout": 0.2,
+          "weight_decay": 0.01
+        },
+        "hypothesis": "在父配置基础上将 weight_decay 从 0.001 提高到 0.01，可增强正则化、抑制过拟合，使末 epoch 验证准确率高于父配置的 0.8735。",
+        "expected": "末 epoch val_acc > 0.8735，且验证损失不高于父配置的 0.3664。",
+        "falsifier": [
+          "accuracy_not_higher",
+          "val_loss_higher"
+        ],
+        "reason": "父曲线验证准确率持续上升、未见损失上升，且 lr/dropout/weight_decay 均未探索；优先尝试尚未探索的 weight_decay 维度，小幅增强正则化以检验能否继续提升末轮验证准确率。",
+        "refs": [],
+        "intent": "explore"
+      },
+      "parent": 1,
+      "delta": -0.006000000000000005,
+      "feedback": {
+        "parent_round": 1,
+        "metrics": {
+          "train_loss": {
+            "parent": 0.3657015780687332,
+            "current": 0.3732139467000961,
+            "delta": 0.007512368631362898,
+            "direction": "上升"
+          },
+          "train_acc": {
+            "parent": 0.8648,
+            "current": 0.8611,
+            "delta": -0.0037000000000000366,
+            "direction": "下降"
+          },
+          "val_loss": {
+            "parent": 0.36644821405410766,
+            "current": 0.36257229483127595,
+            "delta": -0.003875919222831703,
+            "direction": "下降"
+          },
+          "val_acc": {
+            "parent": 0.8735,
+            "current": 0.8675,
+            "delta": -0.006000000000000005,
+            "direction": "下降"
+          },
+          "gap": {
+            "parent": -0.008700000000000041,
+            "current": -0.006400000000000072,
+            "delta": 0.0022999999999999687,
+            "direction": "上升"
+          },
+          "abs_gap": {
+            "parent": 0.008700000000000041,
+            "current": 0.006400000000000072,
+            "delta": -0.0022999999999999687,
+            "direction": "下降"
+          }
+        },
+        "rules": [
+          "accuracy_not_higher",
+          "val_loss_higher"
+        ],
+        "triggered": [
+          "accuracy_not_higher"
+        ],
+        "verdict": "反驳"
+      },
+      "parent_condition": "未见损失上升",
+      "reflection": {
+        "condition": "未见损失上升",
+        "analysis": "父配置末 epoch 验证损失为 0.3664，当前为 0.3626，方向为下降（delta=-0.0039），满足“验证损失不高于父配置”的预期；但验证准确率父值为 0.8735、当前为 0.8675，下降 0.0060，未高于父配置，因此 triggered 仅包含 accuracy_not_higher。训练/验证准确率绝对差距由 0.0087 缩小至 0.0064（delta=-0.0023），说明差距有所改善，但不足以抵消准确率未提升。val_loss_higher 未触发，因为验证损失实际下降。",
+        "verdict": "反驳",
+        "val_loss_direction": "下降",
+        "limitation": "仅检验了 weight_decay 从 0.001 提高到 0.01 的单一方向，且只比较末 epoch；未验证其他 weight_decay 取值、训练预算或曲线形态，不能据此否定正则化整体作用。",
+        "applies_when": "若后续在相同或相近训练预算下复核 weight_decay 调整，应同时观察末 epoch val_acc 是否超过 0.8735、val_loss 是否不高于 0.3664，并检查验证曲线是否出现更早峰值或过拟合迹象。",
+        "lesson": "提高 weight_decay 到 0.01 在该测试中降低了验证损失并缩小了准确率绝对差距，但未提升末 epoch 验证准确率，因此该方向未达到预设成功标准。",
+        "scope": "仅来源模型",
+        "advice": "谨慎复测",
+        "proposed_action": "修正",
+        "applied_action": "add",
+        "entry_id": "cnn-1",
+        "rejected_checks": [],
+        "change": {
+          "before": null,
+          "after": {
+            "id": "cnn-1",
+            "source": "cnn",
+            "condition": "未见损失上升",
+            "param": "weight_decay",
+            "direction": "up",
+            "risk": "欠拟合",
+            "support": 0,
+            "oppose": 1,
+            "revision": 0,
+            "status": "opposed",
+            "scope": "仅来源模型",
+            "advice": "谨慎复测",
+            "lesson": "提高 weight_decay 到 0.01 在该测试中降低了验证损失并缩小了准确率绝对差距，但未提升末 epoch 验证准确率，因此该方向未达到预设成功标准。",
+            "applies_when": "若后续在相同或相近训练预算下复核 weight_decay 调整，应同时观察末 epoch val_acc 是否超过 0.8735、val_loss 是否不高于 0.3664，并检查验证曲线是否出现更早峰值或过拟合迹象。"
+          },
+          "limitation": "仅检验了 weight_decay 从 0.001 提高到 0.01 的单一方向，且只比较末 epoch；未验证其他 weight_decay 取值、训练预算或曲线形态，不能据此否定正则化整体作用。"
+        }
+      },
+      "memory": [
+        {
+          "id": "cnn-1",
+          "source": "cnn",
+          "condition": "未见损失上升",
+          "param": "weight_decay",
+          "direction": "up",
+          "risk": "欠拟合",
+          "support": 0,
+          "oppose": 1,
+          "revision": 0,
+          "status": "opposed",
+          "scope": "仅来源模型",
+          "advice": "谨慎复测",
+          "lesson": "提高 weight_decay 到 0.01 在该测试中降低了验证损失并缩小了准确率绝对差距，但未提升末 epoch 验证准确率，因此该方向未达到预设成功标准。",
+          "applies_when": "若后续在相同或相近训练预算下复核 weight_decay 调整，应同时观察末 epoch val_acc 是否超过 0.8735、val_loss 是否不高于 0.3664，并检查验证曲线是否出现更早峰值或过拟合迹象。",
+          "evidence": [
+            {
+              "model": "cnn",
+              "parent": 1,
+              "round": 2,
+              "delta": -0.006000000000000005,
+              "action": "add",
+              "analysis": "父配置末 epoch 验证损失为 0.3664，当前为 0.3626，方向为下降（delta=-0.0039），满足“验证损失不高于父配置”的预期；但验证准确率父值为 0.8735、当前为 0.8675，下降 0.0060，未高于父配置，因此 triggered 仅包含 accuracy_not_higher。训练/验证准确率绝对差距由 0.0087 缩小至 0.0064（delta=-0.0023），说明差距有所改善，但不足以抵消准确率未提升。val_loss_higher 未触发，因为验证损失实际下降。",
+              "verdict": "反驳",
+              "triggered": [
+                "accuracy_not_higher"
+              ],
+              "proposed_action": "修正"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "code": "101",
+      "config": {
+        "lr": 0.001,
+        "dropout": 0.0,
+        "weight_decay": 0.001
+      },
+      "correct": 1734,
+      "val_acc": 0.867,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9145306418418885,
+          "train_acc": 0.669,
+          "val_loss": 0.5649415677785874,
+          "val_acc": 0.7875
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5650110986709594,
+          "train_acc": 0.79,
+          "val_loss": 0.546171115398407,
+          "val_acc": 0.7935
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.48596194486618044,
+          "train_acc": 0.8217,
+          "val_loss": 0.457924111366272,
+          "val_acc": 0.8365
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.43399379858970644,
+          "train_acc": 0.8396,
+          "val_loss": 0.4344164963960648,
+          "val_acc": 0.8585
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.40728168659210207,
+          "train_acc": 0.8537,
+          "val_loss": 0.4102732784152031,
+          "val_acc": 0.8475
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.3720981620311737,
+          "train_acc": 0.8673,
+          "val_loss": 0.4048519648313522,
+          "val_acc": 0.859
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.35953949604034424,
+          "train_acc": 0.8684,
+          "val_loss": 0.3898505267202854,
+          "val_acc": 0.856
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.33540558111667634,
+          "train_acc": 0.8759,
+          "val_loss": 0.3774220272898674,
+          "val_acc": 0.867
+        }
+      ],
+      "decision": {
+        "config": {
+          "lr": 0.001,
+          "dropout": 0.0,
+          "weight_decay": 0.001
+        },
+        "hypothesis": "父配置在训练后期仍存在训练/验证差距，降低 dropout 可减少正则化不足带来的欠拟合，使末 epoch 验证准确率高于父配置。",
+        "expected": "末 epoch val_acc 高于 0.8735；若同时观察 val_loss，则希望不高于 0.3664。",
+        "falsifier": [
+          "accuracy_not_higher"
+        ],
+        "reason": "父曲线验证准确率持续上升且未见损失上升；weight_decay 上调已反证且未提升准确率，故转向尚未探索的 dropout 维度，选择降低 dropout 以检验欠拟合假设。",
+        "refs": [],
+        "intent": "explore"
+      },
+      "parent": 1,
+      "delta": -0.006500000000000061,
+      "feedback": {
+        "parent_round": 1,
+        "metrics": {
+          "train_loss": {
+            "parent": 0.3657015780687332,
+            "current": 0.33540558111667634,
+            "delta": -0.03029599695205687,
+            "direction": "下降"
+          },
+          "train_acc": {
+            "parent": 0.8648,
+            "current": 0.8759,
+            "delta": 0.011099999999999999,
+            "direction": "上升"
+          },
+          "val_loss": {
+            "parent": 0.36644821405410766,
+            "current": 0.3774220272898674,
+            "delta": 0.010973813235759744,
+            "direction": "上升"
+          },
+          "val_acc": {
+            "parent": 0.8735,
+            "current": 0.867,
+            "delta": -0.006500000000000061,
+            "direction": "下降"
+          },
+          "gap": {
+            "parent": -0.008700000000000041,
+            "current": 0.008900000000000019,
+            "delta": 0.01760000000000006,
+            "direction": "上升"
+          },
+          "abs_gap": {
+            "parent": 0.008700000000000041,
+            "current": 0.008900000000000019,
+            "delta": 0.00019999999999997797,
+            "direction": "上升"
+          }
+        },
+        "rules": [
+          "accuracy_not_higher"
+        ],
+        "triggered": [
+          "accuracy_not_higher"
+        ],
+        "verdict": "反驳"
+      },
+      "parent_condition": "未见损失上升",
+      "reflection": {
+        "condition": "未见损失上升",
+        "analysis": "父配置末 epoch val_loss=0.366448，当前 val_loss=0.377422，方向为上升（+0.010974），未达到“不高于 0.3664”的期望；val_acc 父值 0.8735、当前 0.867，下降 0.0065，未高于父配置，因此 triggered 的 accuracy_not_higher 成立。训练准确率由 0.8648 升至 0.8759，但验证准确率下降，训练/验证差距由 -0.0087 变为 0.0089，绝对差距由 0.0087 增至 0.0089，未缩小。降低 dropout 到 0.0 的假设被反驳：训练损失下降、训练准确率上升，但验证损失上升且验证准确率下降，显示该方向未改善泛化。",
+        "verdict": "反驳",
+        "val_loss_direction": "上升",
+        "limitation": "仅测试了 dropout 降至 0.0 且 weight_decay=0.001 的单一配置，末 epoch 单点结果不能排除更早峰值或不同训练预算下的表现；未测试其他 dropout 值，也未验证该方向在其他模型或曲线上的可迁移性。",
+        "applies_when": "若后续在相同或相近训练预算下复核 dropout 调整，应同时观察末 epoch val_acc 是否高于 0.8735、val_loss 是否不高于 0.3664，并检查完整验证曲线是否出现更早峰值或过拟合迹象；证据不足时需复测。",
+        "lesson": "在该测试中，将 dropout 从 0.2 降至 0.0 虽降低训练损失并提高训练准确率，但验证损失上升、验证准确率下降且绝对差距未缩小，说明该方向未达到预设成功标准。",
+        "scope": "仅来源模型",
+        "advice": "规避",
+        "proposed_action": "停用",
+        "applied_action": "disable",
+        "entry_id": "cnn-2",
+        "rejected_checks": [],
+        "change": {
+          "before": null,
+          "after": {
+            "id": "cnn-2",
+            "source": "cnn",
+            "condition": "未见损失上升",
+            "param": "dropout",
+            "direction": "down",
+            "risk": "过拟合",
+            "support": 0,
+            "oppose": 1,
+            "revision": 0,
+            "status": "disabled",
+            "scope": "仅来源模型",
+            "advice": "规避",
+            "lesson": "在该测试中，将 dropout 从 0.2 降至 0.0 虽降低训练损失并提高训练准确率，但验证损失上升、验证准确率下降且绝对差距未缩小，说明该方向未达到预设成功标准。",
+            "applies_when": "若后续在相同或相近训练预算下复核 dropout 调整，应同时观察末 epoch val_acc 是否高于 0.8735、val_loss 是否不高于 0.3664，并检查完整验证曲线是否出现更早峰值或过拟合迹象；证据不足时需复测。"
+          },
+          "limitation": "仅测试了 dropout 降至 0.0 且 weight_decay=0.001 的单一配置，末 epoch 单点结果不能排除更早峰值或不同训练预算下的表现；未测试其他 dropout 值，也未验证该方向在其他模型或曲线上的可迁移性。"
+        }
+      },
+      "memory": [
+        {
+          "id": "cnn-1",
+          "source": "cnn",
+          "condition": "未见损失上升",
+          "param": "weight_decay",
+          "direction": "up",
+          "risk": "欠拟合",
+          "support": 0,
+          "oppose": 1,
+          "revision": 0,
+          "status": "opposed",
+          "scope": "仅来源模型",
+          "advice": "谨慎复测",
+          "lesson": "提高 weight_decay 到 0.01 在该测试中降低了验证损失并缩小了准确率绝对差距，但未提升末 epoch 验证准确率，因此该方向未达到预设成功标准。",
+          "applies_when": "若后续在相同或相近训练预算下复核 weight_decay 调整，应同时观察末 epoch val_acc 是否超过 0.8735、val_loss 是否不高于 0.3664，并检查验证曲线是否出现更早峰值或过拟合迹象。",
+          "evidence": [
+            {
+              "model": "cnn",
+              "parent": 1,
+              "round": 2,
+              "delta": -0.006000000000000005,
+              "action": "add",
+              "analysis": "父配置末 epoch 验证损失为 0.3664，当前为 0.3626，方向为下降（delta=-0.0039），满足“验证损失不高于父配置”的预期；但验证准确率父值为 0.8735、当前为 0.8675，下降 0.0060，未高于父配置，因此 triggered 仅包含 accuracy_not_higher。训练/验证准确率绝对差距由 0.0087 缩小至 0.0064（delta=-0.0023），说明差距有所改善，但不足以抵消准确率未提升。val_loss_higher 未触发，因为验证损失实际下降。",
+              "verdict": "反驳",
+              "triggered": [
+                "accuracy_not_higher"
+              ],
+              "proposed_action": "修正"
+            }
+          ]
+        },
+        {
+          "id": "cnn-2",
+          "source": "cnn",
+          "condition": "未见损失上升",
+          "param": "dropout",
+          "direction": "down",
+          "risk": "过拟合",
+          "support": 0,
+          "oppose": 1,
+          "revision": 0,
+          "status": "disabled",
+          "scope": "仅来源模型",
+          "advice": "规避",
+          "lesson": "在该测试中，将 dropout 从 0.2 降至 0.0 虽降低训练损失并提高训练准确率，但验证损失上升、验证准确率下降且绝对差距未缩小，说明该方向未达到预设成功标准。",
+          "applies_when": "若后续在相同或相近训练预算下复核 dropout 调整，应同时观察末 epoch val_acc 是否高于 0.8735、val_loss 是否不高于 0.3664，并检查完整验证曲线是否出现更早峰值或过拟合迹象；证据不足时需复测。",
+          "evidence": [
+            {
+              "model": "cnn",
+              "parent": 1,
+              "round": 3,
+              "delta": -0.006500000000000061,
+              "action": "disable",
+              "analysis": "父配置末 epoch val_loss=0.366448，当前 val_loss=0.377422，方向为上升（+0.010974），未达到“不高于 0.3664”的期望；val_acc 父值 0.8735、当前 0.867，下降 0.0065，未高于父配置，因此 triggered 的 accuracy_not_higher 成立。训练准确率由 0.8648 升至 0.8759，但验证准确率下降，训练/验证差距由 -0.0087 变为 0.0089，绝对差距由 0.0087 增至 0.0089，未缩小。降低 dropout 到 0.0 的假设被反驳：训练损失下降、训练准确率上升，但验证损失上升且验证准确率下降，显示该方向未改善泛化。",
+              "verdict": "反驳",
+              "triggered": [
+                "accuracy_not_higher"
+              ],
+              "proposed_action": "停用"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "code": "011",
+      "config": {
+        "lr": 0.0003,
+        "dropout": 0.2,
+        "weight_decay": 0.001
+      },
+      "correct": 1694,
+      "val_acc": 0.847,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.3117552239418029,
+          "train_acc": 0.5452,
+          "val_loss": 0.735345163345337,
+          "val_acc": 0.745
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.755612003326416,
+          "train_acc": 0.7235,
+          "val_loss": 0.6600752758979798,
+          "val_acc": 0.745
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.6680225981712341,
+          "train_acc": 0.7555,
+          "val_loss": 0.5679335806369782,
+          "val_acc": 0.7915
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.6088194232940674,
+          "train_acc": 0.7732,
+          "val_loss": 0.534105686545372,
+          "val_acc": 0.799
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.5768074065208435,
+          "train_acc": 0.788,
+          "val_loss": 0.5024921202659607,
+          "val_acc": 0.8205
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.5400876545906067,
+          "train_acc": 0.7978,
+          "val_loss": 0.47029142737388613,
+          "val_acc": 0.8255
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.5185559700012207,
+          "train_acc": 0.8101,
+          "val_loss": 0.4702942379713059,
+          "val_acc": 0.829
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.4889680287837982,
+          "train_acc": 0.8197,
+          "val_loss": 0.43947037756443025,
+          "val_acc": 0.847
+        }
+      ],
+      "decision": {
+        "config": {
+          "lr": 0.0003,
+          "dropout": 0.2,
+          "weight_decay": 0.001
+        },
+        "hypothesis": "父配置 lr=0.001 在末轮验证准确率最高但训练/验证差距仍存在；将学习率降至 0.0003 可减少后期震荡、改善泛化，从而在相同 8 轮预算下提高末 epoch 验证准确率。",
+        "expected": "末 epoch val_acc 高于父配置 0.8735，且 val_loss 不高于 0.3664；若未达到则反驳。",
+        "falsifier": [
+          "accuracy_not_higher",
+          "val_loss_higher"
+        ],
+        "reason": "父曲线验证准确率持续上升至 0.8735，未见损失上升；已探索 dropout 下调与 weight_decay 上调均未提升末轮准确率，lr 尚未探索，故优先测试降学习率。",
+        "refs": [],
+        "intent": "explore"
+      },
+      "parent": 1,
+      "delta": -0.02650000000000008,
+      "feedback": {
+        "parent_round": 1,
+        "metrics": {
+          "train_loss": {
+            "parent": 0.3657015780687332,
+            "current": 0.4889680287837982,
+            "delta": 0.12326645071506498,
+            "direction": "上升"
+          },
+          "train_acc": {
+            "parent": 0.8648,
+            "current": 0.8197,
+            "delta": -0.04510000000000003,
+            "direction": "下降"
+          },
+          "val_loss": {
+            "parent": 0.36644821405410766,
+            "current": 0.43947037756443025,
+            "delta": 0.07302216351032259,
+            "direction": "上升"
+          },
+          "val_acc": {
+            "parent": 0.8735,
+            "current": 0.847,
+            "delta": -0.02650000000000008,
+            "direction": "下降"
+          },
+          "gap": {
+            "parent": -0.008700000000000041,
+            "current": -0.02729999999999999,
+            "delta": -0.01859999999999995,
+            "direction": "下降"
+          },
+          "abs_gap": {
+            "parent": 0.008700000000000041,
+            "current": 0.02729999999999999,
+            "delta": 0.01859999999999995,
+            "direction": "上升"
+          }
+        },
+        "rules": [
+          "accuracy_not_higher",
+          "val_loss_higher"
+        ],
+        "triggered": [
+          "accuracy_not_higher",
+          "val_loss_higher"
+        ],
+        "verdict": "反驳"
+      },
+      "parent_condition": "未见损失上升",
+      "reflection": {
+        "condition": "未见损失上升",
+        "analysis": "父配置末 epoch val_loss=0.3664，当前 val_loss=0.4395，方向为上升（delta=+0.0730），高于父值；val_acc 父值 0.8735、当前 0.8470，下降 0.0265，未高于父配置，故 accuracy_not_higher 触发。val_loss 高于父配置，故 val_loss_higher 触发。训练/验证准确率绝对差距由 0.0087 扩大到 0.0273，未缩小，但该规则未列入本次 triggered。两项预设成功标准均未达到，feedback.verdict 为反驳。",
+        "verdict": "反驳",
+        "val_loss_direction": "上升",
+        "limitation": "仅比较末 epoch 的验证准确率与验证损失，未检验学习率降低是否在更早 epoch 或更长预算下改善泛化；本次只测试了 lr 下调方向，其他动作仍未经验证。",
+        "applies_when": "若在相同 8 轮预算下复核 lr=0.0003，应检查末 epoch val_acc 是否高于 0.8735、val_loss 是否不高于 0.3664，并观察验证曲线是否出现更早峰值或后期震荡；若延长预算，则需重新设定可比终点。",
+        "lesson": "在该测试中，将 lr 从 0.001 降至 0.0003 未减少后期震荡或改善泛化，反而使末 epoch 验证准确率下降、验证损失上升，并扩大训练/验证准确率绝对差距。",
+        "scope": "仅来源模型",
+        "advice": "规避",
+        "proposed_action": "停用",
+        "applied_action": "disable",
+        "entry_id": "cnn-3",
+        "rejected_checks": [],
+        "change": {
+          "before": null,
+          "after": {
+            "id": "cnn-3",
+            "source": "cnn",
+            "condition": "未见损失上升",
+            "param": "lr",
+            "direction": "down",
+            "risk": "收敛慢",
+            "support": 0,
+            "oppose": 1,
+            "revision": 0,
+            "status": "disabled",
+            "scope": "仅来源模型",
+            "advice": "规避",
+            "lesson": "在该测试中，将 lr 从 0.001 降至 0.0003 未减少后期震荡或改善泛化，反而使末 epoch 验证准确率下降、验证损失上升，并扩大训练/验证准确率绝对差距。",
+            "applies_when": "若在相同 8 轮预算下复核 lr=0.0003，应检查末 epoch val_acc 是否高于 0.8735、val_loss 是否不高于 0.3664，并观察验证曲线是否出现更早峰值或后期震荡；若延长预算，则需重新设定可比终点。"
+          },
+          "limitation": "仅比较末 epoch 的验证准确率与验证损失，未检验学习率降低是否在更早 epoch 或更长预算下改善泛化；本次只测试了 lr 下调方向，其他动作仍未经验证。"
+        }
+      },
+      "memory": [
+        {
+          "id": "cnn-1",
+          "source": "cnn",
+          "condition": "未见损失上升",
+          "param": "weight_decay",
+          "direction": "up",
+          "risk": "欠拟合",
+          "support": 0,
+          "oppose": 1,
+          "revision": 0,
+          "status": "opposed",
+          "scope": "仅来源模型",
+          "advice": "谨慎复测",
+          "lesson": "提高 weight_decay 到 0.01 在该测试中降低了验证损失并缩小了准确率绝对差距，但未提升末 epoch 验证准确率，因此该方向未达到预设成功标准。",
+          "applies_when": "若后续在相同或相近训练预算下复核 weight_decay 调整，应同时观察末 epoch val_acc 是否超过 0.8735、val_loss 是否不高于 0.3664，并检查验证曲线是否出现更早峰值或过拟合迹象。",
+          "evidence": [
+            {
+              "model": "cnn",
+              "parent": 1,
+              "round": 2,
+              "delta": -0.006000000000000005,
+              "action": "add",
+              "analysis": "父配置末 epoch 验证损失为 0.3664，当前为 0.3626，方向为下降（delta=-0.0039），满足“验证损失不高于父配置”的预期；但验证准确率父值为 0.8735、当前为 0.8675，下降 0.0060，未高于父配置，因此 triggered 仅包含 accuracy_not_higher。训练/验证准确率绝对差距由 0.0087 缩小至 0.0064（delta=-0.0023），说明差距有所改善，但不足以抵消准确率未提升。val_loss_higher 未触发，因为验证损失实际下降。",
+              "verdict": "反驳",
+              "triggered": [
+                "accuracy_not_higher"
+              ],
+              "proposed_action": "修正"
+            }
+          ]
+        },
+        {
+          "id": "cnn-2",
+          "source": "cnn",
+          "condition": "未见损失上升",
+          "param": "dropout",
+          "direction": "down",
+          "risk": "过拟合",
+          "support": 0,
+          "oppose": 1,
+          "revision": 0,
+          "status": "disabled",
+          "scope": "仅来源模型",
+          "advice": "规避",
+          "lesson": "在该测试中，将 dropout 从 0.2 降至 0.0 虽降低训练损失并提高训练准确率，但验证损失上升、验证准确率下降且绝对差距未缩小，说明该方向未达到预设成功标准。",
+          "applies_when": "若后续在相同或相近训练预算下复核 dropout 调整，应同时观察末 epoch val_acc 是否高于 0.8735、val_loss 是否不高于 0.3664，并检查完整验证曲线是否出现更早峰值或过拟合迹象；证据不足时需复测。",
+          "evidence": [
+            {
+              "model": "cnn",
+              "parent": 1,
+              "round": 3,
+              "delta": -0.006500000000000061,
+              "action": "disable",
+              "analysis": "父配置末 epoch val_loss=0.366448，当前 val_loss=0.377422，方向为上升（+0.010974），未达到“不高于 0.3664”的期望；val_acc 父值 0.8735、当前 0.867，下降 0.0065，未高于父配置，因此 triggered 的 accuracy_not_higher 成立。训练准确率由 0.8648 升至 0.8759，但验证准确率下降，训练/验证差距由 -0.0087 变为 0.0089，绝对差距由 0.0087 增至 0.0089，未缩小。降低 dropout 到 0.0 的假设被反驳：训练损失下降、训练准确率上升，但验证损失上升且验证准确率下降，显示该方向未改善泛化。",
+              "verdict": "反驳",
+              "triggered": [
+                "accuracy_not_higher"
+              ],
+              "proposed_action": "停用"
+            }
+          ]
+        },
+        {
+          "id": "cnn-3",
+          "source": "cnn",
+          "condition": "未见损失上升",
+          "param": "lr",
+          "direction": "down",
+          "risk": "收敛慢",
+          "support": 0,
+          "oppose": 1,
+          "revision": 0,
+          "status": "disabled",
+          "scope": "仅来源模型",
+          "advice": "规避",
+          "lesson": "在该测试中，将 lr 从 0.001 降至 0.0003 未减少后期震荡或改善泛化，反而使末 epoch 验证准确率下降、验证损失上升，并扩大训练/验证准确率绝对差距。",
+          "applies_when": "若在相同 8 轮预算下复核 lr=0.0003，应检查末 epoch val_acc 是否高于 0.8735、val_loss 是否不高于 0.3664，并观察验证曲线是否出现更早峰值或后期震荡；若延长预算，则需重新设定可比终点。",
+          "evidence": [
+            {
+              "model": "cnn",
+              "parent": 1,
+              "round": 4,
+              "delta": -0.02650000000000008,
+              "action": "disable",
+              "analysis": "父配置末 epoch val_loss=0.3664，当前 val_loss=0.4395，方向为上升（delta=+0.0730），高于父值；val_acc 父值 0.8735、当前 0.8470，下降 0.0265，未高于父配置，故 accuracy_not_higher 触发。val_loss 高于父配置，故 val_loss_higher 触发。训练/验证准确率绝对差距由 0.0087 扩大到 0.0273，未缩小，但该规则未列入本次 triggered。两项预设成功标准均未达到，feedback.verdict 为反驳。",
+              "verdict": "反驳",
+              "triggered": [
+                "accuracy_not_higher",
+                "val_loss_higher"
+              ],
+              "proposed_action": "停用"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "code": "211",
+      "config": {
+        "lr": 0.003,
+        "dropout": 0.2,
+        "weight_decay": 0.001
+      },
+      "correct": 1764,
+      "val_acc": 0.882,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8427348816871643,
+          "train_acc": 0.6854,
+          "val_loss": 0.5012231442928314,
+          "val_acc": 0.807
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5253321828842163,
+          "train_acc": 0.8087,
+          "val_loss": 0.46321108043193815,
+          "val_acc": 0.8215
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.452741824555397,
+          "train_acc": 0.8348,
+          "val_loss": 0.408908857524395,
+          "val_acc": 0.848
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.3924492003917694,
+          "train_acc": 0.8558,
+          "val_loss": 0.37510979974269865,
+          "val_acc": 0.8625
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.36189252457618715,
+          "train_acc": 0.8676,
+          "val_loss": 0.3542272729873657,
+          "val_acc": 0.8725
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.3312436413288116,
+          "train_acc": 0.8806,
+          "val_loss": 0.34525676345825196,
+          "val_acc": 0.8785
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3094400473117828,
+          "train_acc": 0.8828,
+          "val_loss": 0.35207779071852563,
+          "val_acc": 0.873
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.29042120685577394,
+          "train_acc": 0.8921,
+          "val_loss": 0.3331147720217705,
+          "val_acc": 0.882
+        }
+      ],
+      "decision": {
+        "config": {
+          "lr": 0.003,
+          "dropout": 0.2,
+          "weight_decay": 0.001
+        },
+        "hypothesis": "在父配置基础上将学习率提高至0.003，可加快前几轮收敛并在8轮预算内取得更高的末轮验证准确率。",
+        "expected": "末轮val_acc高于父配置0.8735，且val_loss不高于0.3664。",
+        "falsifier": [
+          "accuracy_not_higher",
+          "val_loss_higher"
+        ],
+        "reason": "父曲线验证准确率持续上升且未见损失上升；已测的降学习率、降dropout和升weight_decay均未超过父配置。学习率上调尚未探索，且提高学习率可能加快收敛，故优先尝试该未探索维度。",
+        "refs": [],
+        "intent": "explore"
+      },
+      "parent": 1,
+      "delta": 0.008499999999999952,
+      "feedback": {
+        "parent_round": 1,
+        "metrics": {
+          "train_loss": {
+            "parent": 0.3657015780687332,
+            "current": 0.29042120685577394,
+            "delta": -0.07528037121295927,
+            "direction": "下降"
+          },
+          "train_acc": {
+            "parent": 0.8648,
+            "current": 0.8921,
+            "delta": 0.02729999999999999,
+            "direction": "上升"
+          },
+          "val_loss": {
+            "parent": 0.36644821405410766,
+            "current": 0.3331147720217705,
+            "delta": -0.03333344203233718,
+            "direction": "下降"
+          },
+          "val_acc": {
+            "parent": 0.8735,
+            "current": 0.882,
+            "delta": 0.008499999999999952,
+            "direction": "上升"
+          },
+          "gap": {
+            "parent": -0.008700000000000041,
+            "current": 0.010099999999999998,
+            "delta": 0.01880000000000004,
+            "direction": "上升"
+          },
+          "abs_gap": {
+            "parent": 0.008700000000000041,
+            "current": 0.010099999999999998,
+            "delta": 0.0013999999999999568,
+            "direction": "上升"
+          }
+        },
+        "rules": [
+          "accuracy_not_higher",
+          "val_loss_higher"
+        ],
+        "triggered": [],
+        "verdict": "支持"
+      },
+      "parent_condition": "未见损失上升",
+      "reflection": {
+        "condition": "未见损失上升",
+        "analysis": "父配置末轮 val_loss=0.366448，当前 val_loss=0.333115，方向为下降，满足“val_loss不高于0.3664”；val_acc 由 0.8735 升至 0.882，满足“高于父配置”。准确率绝对差距由 0.0087 升至 0.0101，略有扩大，但该规则未列入本次 falsifier，且 triggered 为空，说明 accuracy_not_higher 与 val_loss_higher 均未触发。仅就实际测试的 lr 上调方向，反馈支持假设；未测试其他方向。",
+        "verdict": "支持",
+        "val_loss_direction": "下降",
+        "limitation": "仅验证了 lr=0.003 在 8 轮预算下的末轮结果，未覆盖更长训练、其他学习率或跨模型泛化；绝对差距略增，提示泛化余量有限。",
+        "applies_when": "在相同或相近 8 轮预算、相同模型与数据条件下复核 lr 上调；若延长预算，应重新检查 val_acc 是否仍高于 0.8735、val_loss 是否不高于 0.3664，并观察绝对差距是否继续扩大。",
+        "lesson": "在该测试中，将学习率提高至 0.003 同时降低了验证损失并提升了末轮验证准确率，支持该方向；但准确率绝对差距未缩小，需关注过拟合风险。",
+        "scope": "仅来源模型",
+        "advice": "优先尝试",
+        "proposed_action": "保留",
+        "applied_action": "add",
+        "entry_id": "cnn-4",
+        "rejected_checks": [],
+        "change": {
+          "before": null,
+          "after": {
+            "id": "cnn-4",
+            "source": "cnn",
+            "condition": "未见损失上升",
+            "param": "lr",
+            "direction": "up",
+            "risk": "训练震荡",
+            "support": 1,
+            "oppose": 0,
+            "revision": 0,
+            "status": "tentative",
+            "scope": "仅来源模型",
+            "advice": "优先尝试",
+            "lesson": "在该测试中，将学习率提高至 0.003 同时降低了验证损失并提升了末轮验证准确率，支持该方向；但准确率绝对差距未缩小，需关注过拟合风险。",
+            "applies_when": "在相同或相近 8 轮预算、相同模型与数据条件下复核 lr 上调；若延长预算，应重新检查 val_acc 是否仍高于 0.8735、val_loss 是否不高于 0.3664，并观察绝对差距是否继续扩大。"
+          },
+          "limitation": "仅验证了 lr=0.003 在 8 轮预算下的末轮结果，未覆盖更长训练、其他学习率或跨模型泛化；绝对差距略增，提示泛化余量有限。"
+        }
+      },
+      "memory": [
+        {
+          "id": "cnn-1",
+          "source": "cnn",
+          "condition": "未见损失上升",
+          "param": "weight_decay",
+          "direction": "up",
+          "risk": "欠拟合",
+          "support": 0,
+          "oppose": 1,
+          "revision": 0,
+          "status": "opposed",
+          "scope": "仅来源模型",
+          "advice": "谨慎复测",
+          "lesson": "提高 weight_decay 到 0.01 在该测试中降低了验证损失并缩小了准确率绝对差距，但未提升末 epoch 验证准确率，因此该方向未达到预设成功标准。",
+          "applies_when": "若后续在相同或相近训练预算下复核 weight_decay 调整，应同时观察末 epoch val_acc 是否超过 0.8735、val_loss 是否不高于 0.3664，并检查验证曲线是否出现更早峰值或过拟合迹象。",
+          "evidence": [
+            {
+              "model": "cnn",
+              "parent": 1,
+              "round": 2,
+              "delta": -0.006000000000000005,
+              "action": "add",
+              "analysis": "父配置末 epoch 验证损失为 0.3664，当前为 0.3626，方向为下降（delta=-0.0039），满足“验证损失不高于父配置”的预期；但验证准确率父值为 0.8735、当前为 0.8675，下降 0.0060，未高于父配置，因此 triggered 仅包含 accuracy_not_higher。训练/验证准确率绝对差距由 0.0087 缩小至 0.0064（delta=-0.0023），说明差距有所改善，但不足以抵消准确率未提升。val_loss_higher 未触发，因为验证损失实际下降。",
+              "verdict": "反驳",
+              "triggered": [
+                "accuracy_not_higher"
+              ],
+              "proposed_action": "修正"
+            }
+          ]
+        },
+        {
+          "id": "cnn-2",
+          "source": "cnn",
+          "condition": "未见损失上升",
+          "param": "dropout",
+          "direction": "down",
+          "risk": "过拟合",
+          "support": 0,
+          "oppose": 1,
+          "revision": 0,
+          "status": "disabled",
+          "scope": "仅来源模型",
+          "advice": "规避",
+          "lesson": "在该测试中，将 dropout 从 0.2 降至 0.0 虽降低训练损失并提高训练准确率，但验证损失上升、验证准确率下降且绝对差距未缩小，说明该方向未达到预设成功标准。",
+          "applies_when": "若后续在相同或相近训练预算下复核 dropout 调整，应同时观察末 epoch val_acc 是否高于 0.8735、val_loss 是否不高于 0.3664，并检查完整验证曲线是否出现更早峰值或过拟合迹象；证据不足时需复测。",
+          "evidence": [
+            {
+              "model": "cnn",
+              "parent": 1,
+              "round": 3,
+              "delta": -0.006500000000000061,
+              "action": "disable",
+              "analysis": "父配置末 epoch val_loss=0.366448，当前 val_loss=0.377422，方向为上升（+0.010974），未达到“不高于 0.3664”的期望；val_acc 父值 0.8735、当前 0.867，下降 0.0065，未高于父配置，因此 triggered 的 accuracy_not_higher 成立。训练准确率由 0.8648 升至 0.8759，但验证准确率下降，训练/验证差距由 -0.0087 变为 0.0089，绝对差距由 0.0087 增至 0.0089，未缩小。降低 dropout 到 0.0 的假设被反驳：训练损失下降、训练准确率上升，但验证损失上升且验证准确率下降，显示该方向未改善泛化。",
+              "verdict": "反驳",
+              "triggered": [
+                "accuracy_not_higher"
+              ],
+              "proposed_action": "停用"
+            }
+          ]
+        },
+        {
+          "id": "cnn-3",
+          "source": "cnn",
+          "condition": "未见损失上升",
+          "param": "lr",
+          "direction": "down",
+          "risk": "收敛慢",
+          "support": 0,
+          "oppose": 1,
+          "revision": 0,
+          "status": "disabled",
+          "scope": "仅来源模型",
+          "advice": "规避",
+          "lesson": "在该测试中，将 lr 从 0.001 降至 0.0003 未减少后期震荡或改善泛化，反而使末 epoch 验证准确率下降、验证损失上升，并扩大训练/验证准确率绝对差距。",
+          "applies_when": "若在相同 8 轮预算下复核 lr=0.0003，应检查末 epoch val_acc 是否高于 0.8735、val_loss 是否不高于 0.3664，并观察验证曲线是否出现更早峰值或后期震荡；若延长预算，则需重新设定可比终点。",
+          "evidence": [
+            {
+              "model": "cnn",
+              "parent": 1,
+              "round": 4,
+              "delta": -0.02650000000000008,
+              "action": "disable",
+              "analysis": "父配置末 epoch val_loss=0.3664，当前 val_loss=0.4395，方向为上升（delta=+0.0730），高于父值；val_acc 父值 0.8735、当前 0.8470，下降 0.0265，未高于父配置，故 accuracy_not_higher 触发。val_loss 高于父配置，故 val_loss_higher 触发。训练/验证准确率绝对差距由 0.0087 扩大到 0.0273，未缩小，但该规则未列入本次 triggered。两项预设成功标准均未达到，feedback.verdict 为反驳。",
+              "verdict": "反驳",
+              "triggered": [
+                "accuracy_not_higher",
+                "val_loss_higher"
+              ],
+              "proposed_action": "停用"
+            }
+          ]
+        },
+        {
+          "id": "cnn-4",
+          "source": "cnn",
+          "condition": "未见损失上升",
+          "param": "lr",
+          "direction": "up",
+          "risk": "训练震荡",
+          "support": 1,
+          "oppose": 0,
+          "revision": 0,
+          "status": "tentative",
+          "scope": "仅来源模型",
+          "advice": "优先尝试",
+          "lesson": "在该测试中，将学习率提高至 0.003 同时降低了验证损失并提升了末轮验证准确率，支持该方向；但准确率绝对差距未缩小，需关注过拟合风险。",
+          "applies_when": "在相同或相近 8 轮预算、相同模型与数据条件下复核 lr 上调；若延长预算，应重新检查 val_acc 是否仍高于 0.8735、val_loss 是否不高于 0.3664，并观察绝对差距是否继续扩大。",
+          "evidence": [
+            {
+              "model": "cnn",
+              "parent": 1,
+              "round": 5,
+              "delta": 0.008499999999999952,
+              "action": "add",
+              "analysis": "父配置末轮 val_loss=0.366448，当前 val_loss=0.333115，方向为下降，满足“val_loss不高于0.3664”；val_acc 由 0.8735 升至 0.882，满足“高于父配置”。准确率绝对差距由 0.0087 升至 0.0101，略有扩大，但该规则未列入本次 falsifier，且 triggered 为空，说明 accuracy_not_higher 与 val_loss_higher 均未触发。仅就实际测试的 lr 上调方向，反馈支持假设；未测试其他方向。",
+              "verdict": "支持",
+              "triggered": [],
+              "proposed_action": "保留"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cold": [
+    {
+      "round": 1,
+      "code": "111",
+      "config": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "weight_decay": 0.001
+      },
+      "correct": 1747,
+      "val_acc": 0.8735,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0077813077926636,
+          "train_acc": 0.6279,
+          "val_loss": 0.5930330495834351,
+          "val_acc": 0.768
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6165615776062011,
+          "train_acc": 0.7675,
+          "val_loss": 0.5426470694541932,
+          "val_acc": 0.799
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5484234861373901,
+          "train_acc": 0.7974,
+          "val_loss": 0.4635931506156921,
+          "val_acc": 0.8315
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.48730287971496583,
+          "train_acc": 0.8186,
+          "val_loss": 0.4265609815120697,
+          "val_acc": 0.8455
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4502562974452972,
+          "train_acc": 0.8368,
+          "val_loss": 0.39617491960525514,
+          "val_acc": 0.858
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.4165920353412628,
+          "train_acc": 0.8483,
+          "val_loss": 0.3820699830055237,
+          "val_acc": 0.8585
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3973112372875214,
+          "train_acc": 0.8542,
+          "val_loss": 0.384141294926405,
+          "val_acc": 0.8605
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3657015780687332,
+          "train_acc": 0.8648,
+          "val_loss": 0.36644821405410766,
+          "val_acc": 0.8735
+        }
+      ],
+      "decision": null,
+      "parent": null,
+      "delta": null
+    },
+    {
+      "round": 2,
+      "code": "112",
+      "config": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "weight_decay": 0.01
+      },
+      "correct": 1735,
+      "val_acc": 0.8675,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0067584356307984,
+          "train_acc": 0.6298,
+          "val_loss": 0.5945134041309357,
+          "val_acc": 0.768
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6191812353134155,
+          "train_acc": 0.7663,
+          "val_loss": 0.5402332513332367,
+          "val_acc": 0.798
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5502000906467438,
+          "train_acc": 0.7961,
+          "val_loss": 0.46934047186374667,
+          "val_acc": 0.818
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.49308918714523314,
+          "train_acc": 0.8183,
+          "val_loss": 0.429249450981617,
+          "val_acc": 0.8435
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4570999175071716,
+          "train_acc": 0.8368,
+          "val_loss": 0.3996386394500732,
+          "val_acc": 0.856
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.42271206216812135,
+          "train_acc": 0.8442,
+          "val_loss": 0.3876696107387543,
+          "val_acc": 0.8615
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.40209690413475035,
+          "train_acc": 0.8576,
+          "val_loss": 0.3891683923900127,
+          "val_acc": 0.8525
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3732139467000961,
+          "train_acc": 0.8611,
+          "val_loss": 0.36257229483127595,
+          "val_acc": 0.8675
+        }
+      ],
+      "decision": {
+        "code": "112",
+        "forecast": "升",
+        "basis": "探索",
+        "reason": "首轮仅一次训练，优先探索权重衰减增大，可能改善泛化。"
+      },
+      "parent": 1,
+      "delta": -0.006000000000000005,
+      "feedback": {
+        "action": "weight_decay:0.001→0.01",
+        "parent": "111",
+        "result": "降",
+        "delta_pp": -0.6,
+        "forecast": "升",
+        "forecast_correct": false,
+        "source": null,
+        "previous": null
+      },
+      "update": {
+        "before": [
+          0,
+          0,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          1
+        ],
+        "version": 1,
+        "kind": "新建",
+        "target_votes": [
+          0,
+          0,
+          1
+        ],
+        "state": "暂缓",
+        "parent": "111",
+        "last_pp": -0.6,
+        "result": "降",
+        "advice": "谨慎",
+        "lesson": "预测升但实测降，说明该权重衰减幅度偏大；无先前证据，暂不采用，后续需小步复核。"
+      },
+      "writeback": true
+    },
+    {
+      "round": 3,
+      "code": "011",
+      "config": {
+        "lr": 0.0003,
+        "dropout": 0.2,
+        "weight_decay": 0.001
+      },
+      "correct": 1694,
+      "val_acc": 0.847,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.3117552239418029,
+          "train_acc": 0.5452,
+          "val_loss": 0.735345163345337,
+          "val_acc": 0.745
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.755612003326416,
+          "train_acc": 0.7235,
+          "val_loss": 0.6600752758979798,
+          "val_acc": 0.745
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.6680225981712341,
+          "train_acc": 0.7555,
+          "val_loss": 0.5679335806369782,
+          "val_acc": 0.7915
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.6088194232940674,
+          "train_acc": 0.7732,
+          "val_loss": 0.534105686545372,
+          "val_acc": 0.799
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.5768074065208435,
+          "train_acc": 0.788,
+          "val_loss": 0.5024921202659607,
+          "val_acc": 0.8205
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.5400876545906067,
+          "train_acc": 0.7978,
+          "val_loss": 0.47029142737388613,
+          "val_acc": 0.8255
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.5185559700012207,
+          "train_acc": 0.8101,
+          "val_loss": 0.4702942379713059,
+          "val_acc": 0.829
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.4889680287837982,
+          "train_acc": 0.8197,
+          "val_loss": 0.43947037756443025,
+          "val_acc": 0.847
+        }
+      ],
+      "decision": {
+        "code": "011",
+        "forecast": "升",
+        "basis": "探索",
+        "reason": "降低学习率可减少末轮波动，当前验证损失仍偏高，小步探索更稳。"
+      },
+      "parent": 1,
+      "delta": -0.02650000000000008,
+      "feedback": {
+        "action": "lr:0.001→0.0003",
+        "parent": "111",
+        "result": "降",
+        "delta_pp": -2.65,
+        "forecast": "升",
+        "forecast_correct": false,
+        "source": null,
+        "previous": null
+      },
+      "update": {
+        "before": [
+          0,
+          0,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          1
+        ],
+        "version": 1,
+        "kind": "新建",
+        "target_votes": [
+          0,
+          0,
+          1
+        ],
+        "state": "暂缓",
+        "parent": "111",
+        "last_pp": -2.65,
+        "result": "降",
+        "advice": "谨慎",
+        "lesson": "预测升但实测降，说明该学习率下调在本配置下不利；后续勿直接沿用，需结合其他参数复核。"
+      },
+      "writeback": true
+    },
+    {
+      "round": 4,
+      "code": "211",
+      "config": {
+        "lr": 0.003,
+        "dropout": 0.2,
+        "weight_decay": 0.001
+      },
+      "correct": 1764,
+      "val_acc": 0.882,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8427348816871643,
+          "train_acc": 0.6854,
+          "val_loss": 0.5012231442928314,
+          "val_acc": 0.807
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5253321828842163,
+          "train_acc": 0.8087,
+          "val_loss": 0.46321108043193815,
+          "val_acc": 0.8215
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.452741824555397,
+          "train_acc": 0.8348,
+          "val_loss": 0.408908857524395,
+          "val_acc": 0.848
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.3924492003917694,
+          "train_acc": 0.8558,
+          "val_loss": 0.37510979974269865,
+          "val_acc": 0.8625
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.36189252457618715,
+          "train_acc": 0.8676,
+          "val_loss": 0.3542272729873657,
+          "val_acc": 0.8725
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.3312436413288116,
+          "train_acc": 0.8806,
+          "val_loss": 0.34525676345825196,
+          "val_acc": 0.8785
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3094400473117828,
+          "train_acc": 0.8828,
+          "val_loss": 0.35207779071852563,
+          "val_acc": 0.873
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.29042120685577394,
+          "train_acc": 0.8921,
+          "val_loss": 0.3331147720217705,
+          "val_acc": 0.882
+        }
+      ],
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "探索",
+        "reason": "当前学习率0.001偏保守，提高至0.003可加速收敛，且未测试过该方向。"
+      },
+      "parent": 1,
+      "delta": 0.008499999999999952,
+      "feedback": {
+        "action": "lr:0.001→0.003",
+        "parent": "111",
+        "result": "升",
+        "delta_pp": 0.85,
+        "forecast": "升",
+        "forecast_correct": true,
+        "source": null,
+        "previous": null
+      },
+      "update": {
+        "before": [
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0
+        ],
+        "version": 1,
+        "kind": "新建",
+        "target_votes": [
+          1,
+          0,
+          0
+        ],
+        "state": "可复测",
+        "parent": "111",
+        "last_pp": 0.85,
+        "result": "升",
+        "advice": "复核",
+        "lesson": "学习率上调后验证准确率上升，与预测一致；但仅单次证据，建议复核后再决定是否沿用。"
+      },
+      "writeback": true
+    },
+    {
+      "round": 5,
+      "code": "221",
+      "config": {
+        "lr": 0.003,
+        "dropout": 0.4,
+        "weight_decay": 0.001
+      },
+      "correct": 1763,
+      "val_acc": 0.8815,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9139981267929077,
+          "train_acc": 0.6602,
+          "val_loss": 0.5364227455854416,
+          "val_acc": 0.799
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.576979511833191,
+          "train_acc": 0.7874,
+          "val_loss": 0.46704267120361326,
+          "val_acc": 0.8255
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5090538225173951,
+          "train_acc": 0.8182,
+          "val_loss": 0.4044698985517025,
+          "val_acc": 0.848
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.4492453552246094,
+          "train_acc": 0.8366,
+          "val_loss": 0.3865361717939377,
+          "val_acc": 0.861
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4227972305774689,
+          "train_acc": 0.8476,
+          "val_loss": 0.3645804592370987,
+          "val_acc": 0.867
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.3876585018634796,
+          "train_acc": 0.8563,
+          "val_loss": 0.3515161972045898,
+          "val_acc": 0.874
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.37335752182006837,
+          "train_acc": 0.8612,
+          "val_loss": 0.3622398429159075,
+          "val_acc": 0.872
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3449736787319183,
+          "train_acc": 0.8706,
+          "val_loss": 0.33795259511470793,
+          "val_acc": 0.8815
+        }
+      ],
+      "decision": {
+        "code": "221",
+        "forecast": "升",
+        "basis": "探索",
+        "reason": "当前父配置训练/验证差约1%，适度增大Dropout可抑制过拟合，且该方向未测试。"
+      },
+      "parent": 4,
+      "delta": -0.000500000000000056,
+      "feedback": {
+        "action": "dropout:0.2→0.4",
+        "parent": "211",
+        "result": "降",
+        "delta_pp": -0.05,
+        "forecast": "升",
+        "forecast_correct": false,
+        "source": null,
+        "previous": null
+      },
+      "update": {
+        "before": [
+          0,
+          0,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          1
+        ],
+        "version": 1,
+        "kind": "新建",
+        "target_votes": [
+          0,
+          0,
+          1
+        ],
+        "state": "暂缓",
+        "parent": "211",
+        "last_pp": -0.05,
+        "result": "降",
+        "advice": "谨慎",
+        "lesson": "预测升但实测微降，说明该层dropout加大在此配置下无益；后续勿单独上调，需结合其他正则项复核。"
+      },
+      "writeback": true
+    }
+  ],
+  "cross": [
+    {
+      "round": 1,
+      "code": "111",
+      "config": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "weight_decay": 0.001
+      },
+      "correct": 1747,
+      "val_acc": 0.8735,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0077813077926636,
+          "train_acc": 0.6279,
+          "val_loss": 0.5930330495834351,
+          "val_acc": 0.768
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6165615776062011,
+          "train_acc": 0.7675,
+          "val_loss": 0.5426470694541932,
+          "val_acc": 0.799
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5484234861373901,
+          "train_acc": 0.7974,
+          "val_loss": 0.4635931506156921,
+          "val_acc": 0.8315
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.48730287971496583,
+          "train_acc": 0.8186,
+          "val_loss": 0.4265609815120697,
+          "val_acc": 0.8455
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4502562974452972,
+          "train_acc": 0.8368,
+          "val_loss": 0.39617491960525514,
+          "val_acc": 0.858
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.4165920353412628,
+          "train_acc": 0.8483,
+          "val_loss": 0.3820699830055237,
+          "val_acc": 0.8585
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3973112372875214,
+          "train_acc": 0.8542,
+          "val_loss": 0.384141294926405,
+          "val_acc": 0.8605
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3657015780687332,
+          "train_acc": 0.8648,
+          "val_loss": 0.36644821405410766,
+          "val_acc": 0.8735
+        }
+      ],
+      "decision": null,
+      "parent": null,
+      "delta": null
+    },
+    {
+      "round": 2,
+      "code": "211",
+      "config": {
+        "lr": 0.003,
+        "dropout": 0.2,
+        "weight_decay": 0.001
+      },
+      "correct": 1764,
+      "val_acc": 0.882,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8427348816871643,
+          "train_acc": 0.6854,
+          "val_loss": 0.5012231442928314,
+          "val_acc": 0.807
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5253321828842163,
+          "train_acc": 0.8087,
+          "val_loss": 0.46321108043193815,
+          "val_acc": 0.8215
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.452741824555397,
+          "train_acc": 0.8348,
+          "val_loss": 0.408908857524395,
+          "val_acc": 0.848
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.3924492003917694,
+          "train_acc": 0.8558,
+          "val_loss": 0.37510979974269865,
+          "val_acc": 0.8625
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.36189252457618715,
+          "train_acc": 0.8676,
+          "val_loss": 0.3542272729873657,
+          "val_acc": 0.8725
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.3312436413288116,
+          "train_acc": 0.8806,
+          "val_loss": 0.34525676345825196,
+          "val_acc": 0.8785
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3094400473117828,
+          "train_acc": 0.8828,
+          "val_loss": 0.35207779071852563,
+          "val_acc": 0.873
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.29042120685577394,
+          "train_acc": 0.8921,
+          "val_loss": 0.3331147720217705,
+          "val_acc": 0.882
+        }
+      ],
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中提高学习率4次全优、平均+0.73pp且排名第一，优先复测。"
+      },
+      "parent": 1,
+      "delta": 0.008499999999999952,
+      "feedback": {
+        "action": "lr:0.001→0.003",
+        "parent": "111",
+        "result": "升",
+        "delta_pp": 0.85,
+        "forecast": "升",
+        "forecast_correct": true,
+        "source": {
+          "votes": [
+            4,
+            0,
+            0
+          ],
+          "mean_pp": 0.725,
+          "rank": 1.75
+        },
+        "previous": null
+      },
+      "update": {
+        "before": [
+          4,
+          0,
+          0
+        ],
+        "after": [
+          5,
+          0,
+          0
+        ],
+        "version": 5,
+        "kind": "同向证据",
+        "target_votes": [
+          1,
+          0,
+          0
+        ],
+        "state": "可复测",
+        "parent": "111",
+        "last_pp": 0.85,
+        "result": "升",
+        "advice": "复核",
+        "lesson": "学习率上调方向获验证支持，但仅单次且幅度有限，建议在相近配置下复核后再推广。"
+      },
+      "writeback": true
+    },
+    {
+      "round": 3,
+      "code": "212",
+      "config": {
+        "lr": 0.003,
+        "dropout": 0.2,
+        "weight_decay": 0.01
+      },
+      "correct": 1774,
+      "val_acc": 0.887,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8419835046291352,
+          "train_acc": 0.689,
+          "val_loss": 0.5010347148180008,
+          "val_acc": 0.8095
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5208628994941712,
+          "train_acc": 0.8093,
+          "val_loss": 0.4560031950473785,
+          "val_acc": 0.8295
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.4494541683673859,
+          "train_acc": 0.8362,
+          "val_loss": 0.418184223651886,
+          "val_acc": 0.845
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.39071294832229614,
+          "train_acc": 0.8554,
+          "val_loss": 0.3722299216389656,
+          "val_acc": 0.865
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.3600535161972046,
+          "train_acc": 0.8675,
+          "val_loss": 0.3530199118256569,
+          "val_acc": 0.872
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.33042561972141266,
+          "train_acc": 0.8767,
+          "val_loss": 0.34122746789455416,
+          "val_acc": 0.8825
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.30538094081878664,
+          "train_acc": 0.8872,
+          "val_loss": 0.3439311910718679,
+          "val_acc": 0.8775
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.28654919271469115,
+          "train_acc": 0.8935,
+          "val_loss": 0.3371001925468445,
+          "val_acc": 0.887
+        }
+      ],
+      "decision": {
+        "code": "212",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "MLP经验中权重衰减增至0.01四次全优且排名靠前，当前任务尚未测试该方向，值得探索。"
+      },
+      "parent": 2,
+      "delta": 0.0050000000000000044,
+      "feedback": {
+        "action": "weight_decay:0.001→0.01",
+        "parent": "211",
+        "result": "升",
+        "delta_pp": 0.5,
+        "forecast": "升",
+        "forecast_correct": true,
+        "source": {
+          "votes": [
+            4,
+            0,
+            0
+          ],
+          "mean_pp": 0.25,
+          "rank": 2.875
+        },
+        "previous": null
+      },
+      "update": {
+        "before": [
+          4,
+          0,
+          0
+        ],
+        "after": [
+          5,
+          0,
+          0
+        ],
+        "version": 5,
+        "kind": "同向证据",
+        "target_votes": [
+          1,
+          0,
+          0
+        ],
+        "state": "可复测",
+        "parent": "211",
+        "last_pp": 0.5,
+        "result": "升",
+        "advice": "复核",
+        "lesson": "本次升幅与预测一致，支持该方向；但仅单次证据且票数集中，建议复核后再决定是否沿用。"
+      },
+      "writeback": true
+    },
+    {
+      "round": 4,
+      "code": "112",
+      "config": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "weight_decay": 0.01
+      },
+      "correct": 1735,
+      "val_acc": 0.8675,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0067584356307984,
+          "train_acc": 0.6298,
+          "val_loss": 0.5945134041309357,
+          "val_acc": 0.768
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6191812353134155,
+          "train_acc": 0.7663,
+          "val_loss": 0.5402332513332367,
+          "val_acc": 0.798
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5502000906467438,
+          "train_acc": 0.7961,
+          "val_loss": 0.46934047186374667,
+          "val_acc": 0.818
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.49308918714523314,
+          "train_acc": 0.8183,
+          "val_loss": 0.429249450981617,
+          "val_acc": 0.8435
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4570999175071716,
+          "train_acc": 0.8368,
+          "val_loss": 0.3996386394500732,
+          "val_acc": 0.856
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.42271206216812135,
+          "train_acc": 0.8442,
+          "val_loss": 0.3876696107387543,
+          "val_acc": 0.8615
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.40209690413475035,
+          "train_acc": 0.8576,
+          "val_loss": 0.3891683923900127,
+          "val_acc": 0.8525
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3732139467000961,
+          "train_acc": 0.8611,
+          "val_loss": 0.36257229483127595,
+          "val_acc": 0.8675
+        }
+      ],
+      "decision": {
+        "code": "112",
+        "forecast": "降",
+        "basis": "当前",
+        "reason": "当前父配置学习率0.003已较优，降至0.001可能损失精度，且先验显示降学习率多劣于中心。"
+      },
+      "parent": 3,
+      "delta": -0.019499999999999962,
+      "feedback": {
+        "action": "lr:0.003→0.001",
+        "parent": "212",
+        "result": "降",
+        "delta_pp": -1.95,
+        "forecast": "降",
+        "forecast_correct": true,
+        "source": null,
+        "previous": null
+      },
+      "update": {
+        "before": [
+          0,
+          0,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          1
+        ],
+        "version": 1,
+        "kind": "新建",
+        "target_votes": [
+          0,
+          0,
+          1
+        ],
+        "state": "暂缓",
+        "parent": "212",
+        "last_pp": -1.95,
+        "result": "降",
+        "advice": "谨慎",
+        "lesson": "本次学习率下调验证准确率下降，与预测一致；此前无同类证据，暂不宜继续下调，需复核后再定。"
+      },
+      "writeback": true
+    },
+    {
+      "round": 5,
+      "code": "210",
+      "config": {
+        "lr": 0.003,
+        "dropout": 0.2,
+        "weight_decay": 0.0
+      },
+      "correct": 1768,
+      "val_acc": 0.884,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8428942171096802,
+          "train_acc": 0.6864,
+          "val_loss": 0.5035588474273681,
+          "val_acc": 0.808
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5219766677856446,
+          "train_acc": 0.8101,
+          "val_loss": 0.45602346205711364,
+          "val_acc": 0.825
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.4490229635000229,
+          "train_acc": 0.8364,
+          "val_loss": 0.4043310563564301,
+          "val_acc": 0.8495
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.3898846230506897,
+          "train_acc": 0.8559,
+          "val_loss": 0.3737728468179703,
+          "val_acc": 0.8665
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.3613441751003265,
+          "train_acc": 0.8664,
+          "val_loss": 0.3648883765935898,
+          "val_acc": 0.868
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.33328329424858094,
+          "train_acc": 0.8762,
+          "val_loss": 0.34074782514572144,
+          "val_acc": 0.881
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3020143286705017,
+          "train_acc": 0.8855,
+          "val_loss": 0.3523359632343054,
+          "val_acc": 0.881
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.28374792397022247,
+          "train_acc": 0.892,
+          "val_loss": 0.336723606467247,
+          "val_acc": 0.884
+        }
+      ],
+      "decision": {
+        "code": "210",
+        "forecast": "升",
+        "basis": "当前",
+        "reason": "当前权重衰减0.01，历史中降为0在MLP有正收益，且本地降学习率已劣，改权重衰减探索新方向。"
+      },
+      "parent": 3,
+      "delta": -0.0030000000000000027,
+      "feedback": {
+        "action": "weight_decay:0.01→0",
+        "parent": "212",
+        "result": "降",
+        "delta_pp": -0.3,
+        "forecast": "升",
+        "forecast_correct": false,
+        "source": null,
+        "previous": null
+      },
+      "update": {
+        "before": [
+          0,
+          0,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          1
+        ],
+        "version": 1,
+        "kind": "新建",
+        "target_votes": [
+          0,
+          0,
+          1
+        ],
+        "state": "暂缓",
+        "parent": "212",
+        "last_pp": -0.3,
+        "result": "降",
+        "advice": "谨慎",
+        "lesson": "预测升但实测降，说明该配置下取消权重衰减有害；无先前证据，不宜再试，建议保留原衰减。"
+      },
+      "writeback": true
+    }
+  ],
+  "same": [
+    {
+      "round": 1,
+      "code": "111",
+      "config": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "weight_decay": 0.001
+      },
+      "correct": 1747,
+      "val_acc": 0.8735,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0077813077926636,
+          "train_acc": 0.6279,
+          "val_loss": 0.5930330495834351,
+          "val_acc": 0.768
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6165615776062011,
+          "train_acc": 0.7675,
+          "val_loss": 0.5426470694541932,
+          "val_acc": 0.799
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5484234861373901,
+          "train_acc": 0.7974,
+          "val_loss": 0.4635931506156921,
+          "val_acc": 0.8315
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.48730287971496583,
+          "train_acc": 0.8186,
+          "val_loss": 0.4265609815120697,
+          "val_acc": 0.8455
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4502562974452972,
+          "train_acc": 0.8368,
+          "val_loss": 0.39617491960525514,
+          "val_acc": 0.858
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.4165920353412628,
+          "train_acc": 0.8483,
+          "val_loss": 0.3820699830055237,
+          "val_acc": 0.8585
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3973112372875214,
+          "train_acc": 0.8542,
+          "val_loss": 0.384141294926405,
+          "val_acc": 0.8605
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3657015780687332,
+          "train_acc": 0.8648,
+          "val_loss": 0.36644821405410766,
+          "val_acc": 0.8735
+        }
+      ],
+      "decision": null,
+      "parent": null,
+      "delta": null
+    },
+    {
+      "round": 2,
+      "code": "211",
+      "config": {
+        "lr": 0.003,
+        "dropout": 0.2,
+        "weight_decay": 0.001
+      },
+      "correct": 1764,
+      "val_acc": 0.882,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8427348816871643,
+          "train_acc": 0.6854,
+          "val_loss": 0.5012231442928314,
+          "val_acc": 0.807
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5253321828842163,
+          "train_acc": 0.8087,
+          "val_loss": 0.46321108043193815,
+          "val_acc": 0.8215
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.452741824555397,
+          "train_acc": 0.8348,
+          "val_loss": 0.408908857524395,
+          "val_acc": 0.848
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.3924492003917694,
+          "train_acc": 0.8558,
+          "val_loss": 0.37510979974269865,
+          "val_acc": 0.8625
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.36189252457618715,
+          "train_acc": 0.8676,
+          "val_loss": 0.3542272729873657,
+          "val_acc": 0.8725
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.3312436413288116,
+          "train_acc": 0.8806,
+          "val_loss": 0.34525676345825196,
+          "val_acc": 0.8785
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3094400473117828,
+          "train_acc": 0.8828,
+          "val_loss": 0.35207779071852563,
+          "val_acc": 0.873
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.29042120685577394,
+          "train_acc": 0.8921,
+          "val_loss": 0.3331147720217705,
+          "val_acc": 0.882
+        }
+      ],
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "历史四次提高学习率至0.003均优于中心，平均+1.2pp，优先复测。"
+      },
+      "parent": 1,
+      "delta": 0.008499999999999952,
+      "feedback": {
+        "action": "lr:0.001→0.003",
+        "parent": "111",
+        "result": "升",
+        "delta_pp": 0.85,
+        "forecast": "升",
+        "forecast_correct": true,
+        "source": {
+          "votes": [
+            4,
+            0,
+            0
+          ],
+          "mean_pp": 1.2,
+          "rank": 1.0
+        },
+        "previous": null
+      },
+      "update": {
+        "before": [
+          4,
+          0,
+          0
+        ],
+        "after": [
+          5,
+          0,
+          0
+        ],
+        "version": 5,
+        "kind": "同向证据",
+        "target_votes": [
+          1,
+          0,
+          0
+        ],
+        "state": "可复测",
+        "parent": "111",
+        "last_pp": 0.85,
+        "result": "升",
+        "advice": "复核",
+        "lesson": "学习率上调方向获验证支持，但仅单次且无历史证据，建议复核后再决定是否沿用。"
+      },
+      "writeback": true
+    },
+    {
+      "round": 3,
+      "code": "210",
+      "config": {
+        "lr": 0.003,
+        "dropout": 0.2,
+        "weight_decay": 0.0
+      },
+      "correct": 1768,
+      "val_acc": 0.884,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8428942171096802,
+          "train_acc": 0.6864,
+          "val_loss": 0.5035588474273681,
+          "val_acc": 0.808
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5219766677856446,
+          "train_acc": 0.8101,
+          "val_loss": 0.45602346205711364,
+          "val_acc": 0.825
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.4490229635000229,
+          "train_acc": 0.8364,
+          "val_loss": 0.4043310563564301,
+          "val_acc": 0.8495
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.3898846230506897,
+          "train_acc": 0.8559,
+          "val_loss": 0.3737728468179703,
+          "val_acc": 0.8665
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.3613441751003265,
+          "train_acc": 0.8664,
+          "val_loss": 0.3648883765935898,
+          "val_acc": 0.868
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.33328329424858094,
+          "train_acc": 0.8762,
+          "val_loss": 0.34074782514572144,
+          "val_acc": 0.881
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3020143286705017,
+          "train_acc": 0.8855,
+          "val_loss": 0.3523359632343054,
+          "val_acc": 0.881
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.28374792397022247,
+          "train_acc": 0.892,
+          "val_loss": 0.336723606467247,
+          "val_acc": 0.884
+        }
+      ],
+      "decision": {
+        "code": "210",
+        "forecast": "升",
+        "basis": "当前",
+        "reason": "权重衰减降至0在历史中略优且当前父配置已含学习率提升，先试互补改动。"
+      },
+      "parent": 2,
+      "delta": 0.0020000000000000018,
+      "feedback": {
+        "action": "weight_decay:0.001→0",
+        "parent": "211",
+        "result": "升",
+        "delta_pp": 0.2,
+        "forecast": "升",
+        "forecast_correct": true,
+        "source": {
+          "votes": [
+            2,
+            1,
+            1
+          ],
+          "mean_pp": 0.0875,
+          "rank": 3.125
+        },
+        "previous": null
+      },
+      "update": {
+        "before": [
+          2,
+          1,
+          1
+        ],
+        "after": [
+          3,
+          1,
+          1
+        ],
+        "version": 5,
+        "kind": "同向证据",
+        "target_votes": [
+          1,
+          0,
+          0
+        ],
+        "state": "可复测",
+        "parent": "211",
+        "last_pp": 0.2,
+        "result": "升",
+        "advice": "复核",
+        "lesson": "首次验证去掉权重衰减小幅提升，与预测一致；但仅单次证据，建议复核后再决定是否沿用。"
+      },
+      "writeback": true
+    },
+    {
+      "round": 4,
+      "code": "110",
+      "config": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "weight_decay": 0.0
+      },
+      "correct": 1752,
+      "val_acc": 0.876,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0075686895370484,
+          "train_acc": 0.6289,
+          "val_loss": 0.5915286633968353,
+          "val_acc": 0.7695
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6191159962654114,
+          "train_acc": 0.7669,
+          "val_loss": 0.545082370519638,
+          "val_acc": 0.796
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5495604651927948,
+          "train_acc": 0.7978,
+          "val_loss": 0.46410615158081053,
+          "val_acc": 0.821
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.4905679501533508,
+          "train_acc": 0.8162,
+          "val_loss": 0.4264535652399063,
+          "val_acc": 0.8445
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4512575283050537,
+          "train_acc": 0.8345,
+          "val_loss": 0.40222345566749573,
+          "val_acc": 0.853
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.4198382698059082,
+          "train_acc": 0.8468,
+          "val_loss": 0.3838510489463806,
+          "val_acc": 0.861
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3967515556335449,
+          "train_acc": 0.8564,
+          "val_loss": 0.38709973174333573,
+          "val_acc": 0.8565
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.36722728548049927,
+          "train_acc": 0.864,
+          "val_loss": 0.36607070833444594,
+          "val_acc": 0.876
+        }
+      ],
+      "decision": {
+        "code": "110",
+        "forecast": "降",
+        "basis": "当前",
+        "reason": "当前最优已用0.003学习率，降至0.001在历史中四次均劣于中心，平均降3.1个百分点，风险高。"
+      },
+      "parent": 3,
+      "delta": -0.008000000000000007,
+      "feedback": {
+        "action": "lr:0.003→0.001",
+        "parent": "210",
+        "result": "降",
+        "delta_pp": -0.8,
+        "forecast": "降",
+        "forecast_correct": true,
+        "source": null,
+        "previous": null
+      },
+      "update": {
+        "before": [
+          0,
+          0,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          1
+        ],
+        "version": 1,
+        "kind": "新建",
+        "target_votes": [
+          0,
+          0,
+          1
+        ],
+        "state": "暂缓",
+        "parent": "210",
+        "last_pp": -0.8,
+        "result": "降",
+        "advice": "谨慎",
+        "lesson": "本次降学习率致验证准确率下降，与预测一致；此前无同类证据，暂不宜再降，需结合其他配置复核。"
+      },
+      "writeback": true
+    },
+    {
+      "round": 5,
+      "code": "200",
+      "config": {
+        "lr": 0.003,
+        "dropout": 0.0,
+        "weight_decay": 0.0
+      },
+      "correct": 1769,
+      "val_acc": 0.8845,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 0.7773292042255402,
+          "train_acc": 0.7169,
+          "val_loss": 0.5227996189594268,
+          "val_acc": 0.8065
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.48163321084976196,
+          "train_acc": 0.8269,
+          "val_loss": 0.451153248667717,
+          "val_acc": 0.827
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.3961082736492157,
+          "train_acc": 0.8564,
+          "val_loss": 0.3855975790023804,
+          "val_acc": 0.862
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.35248082113265994,
+          "train_acc": 0.8681,
+          "val_loss": 0.41494819647073744,
+          "val_acc": 0.862
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.3213869792461395,
+          "train_acc": 0.8813,
+          "val_loss": 0.3474378113150597,
+          "val_acc": 0.8755
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.2912282078504562,
+          "train_acc": 0.8912,
+          "val_loss": 0.38176955306529997,
+          "val_acc": 0.8565
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.2769466324329376,
+          "train_acc": 0.8958,
+          "val_loss": 0.33074353214725855,
+          "val_acc": 0.879
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.24981688103675842,
+          "train_acc": 0.9062,
+          "val_loss": 0.3313014157414436,
+          "val_acc": 0.8845
+        }
+      ],
+      "decision": {
+        "code": "200",
+        "forecast": "升",
+        "basis": "当前",
+        "reason": "当前父配置dropout=0.2，历史去掉dropout平均略升且本地未测，探索该方向。"
+      },
+      "parent": 3,
+      "delta": 0.0004999999999999449,
+      "feedback": {
+        "action": "dropout:0.2→0",
+        "parent": "210",
+        "result": "升",
+        "delta_pp": 0.05,
+        "forecast": "升",
+        "forecast_correct": true,
+        "source": {
+          "votes": [
+            2,
+            0,
+            2
+          ],
+          "mean_pp": 0.3125,
+          "rank": 3.5
+        },
+        "previous": null
+      },
+      "update": {
+        "before": [
+          2,
+          0,
+          2
+        ],
+        "after": [
+          3,
+          0,
+          2
+        ],
+        "version": 5,
+        "kind": "打破平衡",
+        "target_votes": [
+          1,
+          0,
+          0
+        ],
+        "state": "可复测",
+        "parent": "210",
+        "last_pp": 0.05,
+        "result": "升",
+        "advice": "复核",
+        "lesson": "首次去掉dropout验证略升，与预测一致，但幅度极小且无历史证据，建议复核后再决定是否保留。"
+      },
+      "writeback": true
+    }
+  ],
+  "frozen": [
+    {
+      "round": 1,
+      "code": "111",
+      "config": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "weight_decay": 0.001
+      },
+      "correct": 1747,
+      "val_acc": 0.8735,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0077813077926636,
+          "train_acc": 0.6279,
+          "val_loss": 0.5930330495834351,
+          "val_acc": 0.768
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6165615776062011,
+          "train_acc": 0.7675,
+          "val_loss": 0.5426470694541932,
+          "val_acc": 0.799
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5484234861373901,
+          "train_acc": 0.7974,
+          "val_loss": 0.4635931506156921,
+          "val_acc": 0.8315
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.48730287971496583,
+          "train_acc": 0.8186,
+          "val_loss": 0.4265609815120697,
+          "val_acc": 0.8455
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4502562974452972,
+          "train_acc": 0.8368,
+          "val_loss": 0.39617491960525514,
+          "val_acc": 0.858
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.4165920353412628,
+          "train_acc": 0.8483,
+          "val_loss": 0.3820699830055237,
+          "val_acc": 0.8585
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3973112372875214,
+          "train_acc": 0.8542,
+          "val_loss": 0.384141294926405,
+          "val_acc": 0.8605
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3657015780687332,
+          "train_acc": 0.8648,
+          "val_loss": 0.36644821405410766,
+          "val_acc": 0.8735
+        }
+      ],
+      "decision": null,
+      "parent": null,
+      "delta": null
+    },
+    {
+      "round": 2,
+      "code": "211",
+      "config": {
+        "lr": 0.003,
+        "dropout": 0.2,
+        "weight_decay": 0.001
+      },
+      "correct": 1764,
+      "val_acc": 0.882,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8427348816871643,
+          "train_acc": 0.6854,
+          "val_loss": 0.5012231442928314,
+          "val_acc": 0.807
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5253321828842163,
+          "train_acc": 0.8087,
+          "val_loss": 0.46321108043193815,
+          "val_acc": 0.8215
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.452741824555397,
+          "train_acc": 0.8348,
+          "val_loss": 0.408908857524395,
+          "val_acc": 0.848
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.3924492003917694,
+          "train_acc": 0.8558,
+          "val_loss": 0.37510979974269865,
+          "val_acc": 0.8625
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.36189252457618715,
+          "train_acc": 0.8676,
+          "val_loss": 0.3542272729873657,
+          "val_acc": 0.8725
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.3312436413288116,
+          "train_acc": 0.8806,
+          "val_loss": 0.34525676345825196,
+          "val_acc": 0.8785
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3094400473117828,
+          "train_acc": 0.8828,
+          "val_loss": 0.35207779071852563,
+          "val_acc": 0.873
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.29042120685577394,
+          "train_acc": 0.8921,
+          "val_loss": 0.3331147720217705,
+          "val_acc": 0.882
+        }
+      ],
+      "decision": {
+        "code": "211",
+        "forecast": "升",
+        "basis": "来源",
+        "reason": "历史四次提高学习率至0.003均优于中心，平均+1.2pp，优先复测。"
+      },
+      "parent": 1,
+      "delta": 0.008499999999999952,
+      "feedback": {
+        "action": "lr:0.001→0.003",
+        "parent": "111",
+        "result": "升",
+        "delta_pp": 0.85,
+        "forecast": "升",
+        "forecast_correct": true,
+        "source": {
+          "votes": [
+            4,
+            0,
+            0
+          ],
+          "mean_pp": 1.2,
+          "rank": 1.0
+        },
+        "previous": null
+      },
+      "update": {
+        "before": [
+          4,
+          0,
+          0
+        ],
+        "after": [
+          5,
+          0,
+          0
+        ],
+        "version": 5,
+        "kind": "同向证据",
+        "target_votes": [
+          1,
+          0,
+          0
+        ],
+        "state": "可复测",
+        "parent": "111",
+        "last_pp": 0.85,
+        "result": "升",
+        "advice": "复核",
+        "lesson": "学习率上调方向获验证支持，但仅单次且无历史证据，建议复核后再决定是否沿用。"
+      },
+      "writeback": true
+    },
+    {
+      "round": 3,
+      "code": "210",
+      "config": {
+        "lr": 0.003,
+        "dropout": 0.2,
+        "weight_decay": 0.0
+      },
+      "correct": 1768,
+      "val_acc": 0.884,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8428942171096802,
+          "train_acc": 0.6864,
+          "val_loss": 0.5035588474273681,
+          "val_acc": 0.808
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5219766677856446,
+          "train_acc": 0.8101,
+          "val_loss": 0.45602346205711364,
+          "val_acc": 0.825
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.4490229635000229,
+          "train_acc": 0.8364,
+          "val_loss": 0.4043310563564301,
+          "val_acc": 0.8495
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.3898846230506897,
+          "train_acc": 0.8559,
+          "val_loss": 0.3737728468179703,
+          "val_acc": 0.8665
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.3613441751003265,
+          "train_acc": 0.8664,
+          "val_loss": 0.3648883765935898,
+          "val_acc": 0.868
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.33328329424858094,
+          "train_acc": 0.8762,
+          "val_loss": 0.34074782514572144,
+          "val_acc": 0.881
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3020143286705017,
+          "train_acc": 0.8855,
+          "val_loss": 0.3523359632343054,
+          "val_acc": 0.881
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.28374792397022247,
+          "train_acc": 0.892,
+          "val_loss": 0.336723606467247,
+          "val_acc": 0.884
+        }
+      ],
+      "decision": {
+        "code": "210",
+        "forecast": "升",
+        "basis": "当前",
+        "reason": "当前父配置已含高学习率，权重衰减降为0在历史中略偏正，且与已测方向互补。"
+      },
+      "parent": 2,
+      "delta": 0.0020000000000000018,
+      "feedback": {
+        "action": "weight_decay:0.001→0",
+        "parent": "211",
+        "result": "升",
+        "delta_pp": 0.2,
+        "forecast": "升",
+        "forecast_correct": true,
+        "source": {
+          "votes": [
+            2,
+            1,
+            1
+          ],
+          "mean_pp": 0.0875,
+          "rank": 3.125
+        },
+        "previous": null
+      },
+      "update": {
+        "before": [
+          2,
+          1,
+          1
+        ],
+        "after": [
+          3,
+          1,
+          1
+        ],
+        "version": 5,
+        "kind": "同向证据",
+        "target_votes": [
+          1,
+          0,
+          0
+        ],
+        "state": "可复测",
+        "parent": "211",
+        "last_pp": 0.2,
+        "result": "升",
+        "advice": "复核",
+        "lesson": "本次取消权重衰减验证准确率小幅上升，与预测一致；但仅单次证据，建议复核后再决定是否沿用。"
+      },
+      "writeback": false
+    },
+    {
+      "round": 4,
+      "code": "110",
+      "config": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "weight_decay": 0.0
+      },
+      "correct": 1752,
+      "val_acc": 0.876,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0075686895370484,
+          "train_acc": 0.6289,
+          "val_loss": 0.5915286633968353,
+          "val_acc": 0.7695
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6191159962654114,
+          "train_acc": 0.7669,
+          "val_loss": 0.545082370519638,
+          "val_acc": 0.796
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5495604651927948,
+          "train_acc": 0.7978,
+          "val_loss": 0.46410615158081053,
+          "val_acc": 0.821
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.4905679501533508,
+          "train_acc": 0.8162,
+          "val_loss": 0.4264535652399063,
+          "val_acc": 0.8445
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4512575283050537,
+          "train_acc": 0.8345,
+          "val_loss": 0.40222345566749573,
+          "val_acc": 0.853
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.4198382698059082,
+          "train_acc": 0.8468,
+          "val_loss": 0.3838510489463806,
+          "val_acc": 0.861
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3967515556335449,
+          "train_acc": 0.8564,
+          "val_loss": 0.38709973174333573,
+          "val_acc": 0.8565
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.36722728548049927,
+          "train_acc": 0.864,
+          "val_loss": 0.36607070833444594,
+          "val_acc": 0.876
+        }
+      ],
+      "decision": {
+        "code": "110",
+        "forecast": "升",
+        "basis": "当前",
+        "reason": "当前父配置学习率0.003，历史显示提高学习率至0.003优于中心，但当前已是0.003；选项110为降至0.001，与prior中0.001→0.003的收益方向相反，故预测降。"
+      },
+      "parent": 3,
+      "delta": -0.008000000000000007,
+      "feedback": {
+        "action": "lr:0.003→0.001",
+        "parent": "210",
+        "result": "降",
+        "delta_pp": -0.8,
+        "forecast": "升",
+        "forecast_correct": false,
+        "source": null,
+        "previous": null
+      },
+      "update": {
+        "before": [
+          0,
+          0,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          1
+        ],
+        "version": 1,
+        "kind": "新建",
+        "target_votes": [
+          0,
+          0,
+          1
+        ],
+        "state": "暂缓",
+        "parent": "210",
+        "last_pp": -0.8,
+        "result": "降",
+        "advice": "复核",
+        "lesson": "学习率下调未如预测提升反而下降，说明该配置对学习率敏感，不宜直接沿用，需复核后再定。"
+      },
+      "writeback": false
+    },
+    {
+      "round": 5,
+      "code": "212",
+      "config": {
+        "lr": 0.003,
+        "dropout": 0.2,
+        "weight_decay": 0.01
+      },
+      "correct": 1774,
+      "val_acc": 0.887,
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8419835046291352,
+          "train_acc": 0.689,
+          "val_loss": 0.5010347148180008,
+          "val_acc": 0.8095
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5208628994941712,
+          "train_acc": 0.8093,
+          "val_loss": 0.4560031950473785,
+          "val_acc": 0.8295
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.4494541683673859,
+          "train_acc": 0.8362,
+          "val_loss": 0.418184223651886,
+          "val_acc": 0.845
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.39071294832229614,
+          "train_acc": 0.8554,
+          "val_loss": 0.3722299216389656,
+          "val_acc": 0.865
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.3600535161972046,
+          "train_acc": 0.8675,
+          "val_loss": 0.3530199118256569,
+          "val_acc": 0.872
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.33042561972141266,
+          "train_acc": 0.8767,
+          "val_loss": 0.34122746789455416,
+          "val_acc": 0.8825
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.30538094081878664,
+          "train_acc": 0.8872,
+          "val_loss": 0.3439311910718679,
+          "val_acc": 0.8775
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.28654919271469115,
+          "train_acc": 0.8935,
+          "val_loss": 0.3371001925468445,
+          "val_acc": 0.887
+        }
+      ],
+      "decision": {
+        "code": "212",
+        "forecast": "降",
+        "basis": "当前",
+        "reason": "当前权重衰减为0，历史显示增至0.01多劣于中心，且与高学习率叠加风险大。"
+      },
+      "parent": 3,
+      "delta": 0.0030000000000000027,
+      "feedback": {
+        "action": "weight_decay:0→0.01",
+        "parent": "210",
+        "result": "升",
+        "delta_pp": 0.3,
+        "forecast": "降",
+        "forecast_correct": false,
+        "source": null,
+        "previous": null
+      },
+      "update": {
+        "before": [
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0
+        ],
+        "version": 1,
+        "kind": "新建",
+        "target_votes": [
+          1,
+          0,
+          0
+        ],
+        "state": "可复测",
+        "parent": "210",
+        "last_pp": 0.3,
+        "result": "升",
+        "advice": "复核",
+        "lesson": "预测下降但实测小升，说明该权重衰减在本配置下可能有益；证据仅一次，建议复核后再决定是否沿用。"
+      },
+      "writeback": false
+    }
+  ]
+}

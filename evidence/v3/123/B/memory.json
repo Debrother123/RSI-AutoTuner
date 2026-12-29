@@ -1,0 +1,330 @@
+[
+  [],
+  [],
+  [
+    {
+      "id": "cnn-1",
+      "source": "cnn",
+      "condition": "未见损失上升",
+      "param": "weight_decay",
+      "direction": "up",
+      "risk": "欠拟合",
+      "support": 0,
+      "oppose": 1,
+      "revision": 0,
+      "status": "disabled",
+      "scope": "仅来源模型",
+      "advice": "规避",
+      "lesson": "在父配置基础上将 weight_decay 从 0.001 提高到 0.01，未改善末 epoch 验证准确率，反而使验证损失上升、训练验证准确率差距扩大；该方向未经验证有效。",
+      "applies_when": "若后续在相同或相近配置下复核，应比较完整验证损失曲线及末 epoch 验证准确率；若验证损失仍高于父配置 0.3589 或验证准确率仍不高于 0.868，则维持反驳。",
+      "evidence": [
+        {
+          "model": "cnn",
+          "parent": 1,
+          "round": 2,
+          "delta": -0.005499999999999949,
+          "action": "disable",
+          "analysis": "父配置末 epoch 验证损失为 0.3589173293113708，当前为 0.3638271269798279，方向为上升，差值为 +0.004909797668457061；验证准确率父值为 0.868，当前为 0.8625，下降 0.0055，未达到假设要求的 >0.868。训练与验证准确率绝对差距由 0.0109 扩大到 0.0167，增加 0.0058。triggered 中 accuracy_not_higher 因验证准确率未高于父配置而触发，val_loss_higher 因验证损失高于父配置而触发；两项均与 feedback.verdict 的“反驳”一致。本次仅实际检验了提高 weight_decay 的方向，未检验降低 weight_decay 或其他动作。",
+          "verdict": "反驳",
+          "triggered": [
+            "accuracy_not_higher",
+            "val_loss_higher"
+          ],
+          "proposed_action": "停用"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "id": "cnn-1",
+      "source": "cnn",
+      "condition": "未见损失上升",
+      "param": "weight_decay",
+      "direction": "up",
+      "risk": "欠拟合",
+      "support": 0,
+      "oppose": 1,
+      "revision": 0,
+      "status": "disabled",
+      "scope": "仅来源模型",
+      "advice": "规避",
+      "lesson": "在父配置基础上将 weight_decay 从 0.001 提高到 0.01，未改善末 epoch 验证准确率，反而使验证损失上升、训练验证准确率差距扩大；该方向未经验证有效。",
+      "applies_when": "若后续在相同或相近配置下复核，应比较完整验证损失曲线及末 epoch 验证准确率；若验证损失仍高于父配置 0.3589 或验证准确率仍不高于 0.868，则维持反驳。",
+      "evidence": [
+        {
+          "model": "cnn",
+          "parent": 1,
+          "round": 2,
+          "delta": -0.005499999999999949,
+          "action": "disable",
+          "analysis": "父配置末 epoch 验证损失为 0.3589173293113708，当前为 0.3638271269798279，方向为上升，差值为 +0.004909797668457061；验证准确率父值为 0.868，当前为 0.8625，下降 0.0055，未达到假设要求的 >0.868。训练与验证准确率绝对差距由 0.0109 扩大到 0.0167，增加 0.0058。triggered 中 accuracy_not_higher 因验证准确率未高于父配置而触发，val_loss_higher 因验证损失高于父配置而触发；两项均与 feedback.verdict 的“反驳”一致。本次仅实际检验了提高 weight_decay 的方向，未检验降低 weight_decay 或其他动作。",
+          "verdict": "反驳",
+          "triggered": [
+            "accuracy_not_higher",
+            "val_loss_higher"
+          ],
+          "proposed_action": "停用"
+        }
+      ]
+    },
+    {
+      "id": "cnn-2",
+      "source": "cnn",
+      "condition": "未见损失上升",
+      "param": "dropout",
+      "direction": "down",
+      "risk": "过拟合",
+      "support": 0,
+      "oppose": 1,
+      "revision": 0,
+      "status": "disabled",
+      "scope": "仅来源模型",
+      "advice": "规避",
+      "lesson": "在所测方向上，将 dropout 从0.2降至0.0虽降低训练损失并提高训练准确率，但验证损失上升、验证准确率下降且泛化差距扩大，说明减少正则化未带来验证收益。",
+      "applies_when": "下次可在相同数据与训练预算下复核 dropout=0.0 的完整验证损失曲线，或增加正则化/调整 weight_decay 后复测；若验证损失仍上升且准确率不高于父配置，则维持规避。",
+      "evidence": [
+        {
+          "model": "cnn",
+          "parent": 1,
+          "round": 3,
+          "delta": -0.0044999999999999485,
+          "action": "disable",
+          "analysis": "父配置末轮验证损失为0.3589，当前为0.3849，方向为上升（+0.0259）；验证准确率父值0.868，当前0.8635，下降0.0045，未高于父配置。训练/验证准确率绝对差距由0.0109扩大到0.0276，差距未缩小。triggered 中 accuracy_not_higher 因验证准确率未高于父配置而触发，val_loss_higher 因验证损失高于父配置而触发；两项均与 feedback.verdict=反驳一致。该试验实际测试的是将 dropout 从0.2降至0.0的方向，结果显示训练损失下降、训练准确率上升，但验证损失上升且验证准确率下降，未支持减少正则化可改善泛化的假设。",
+          "verdict": "反驳",
+          "triggered": [
+            "accuracy_not_higher",
+            "val_loss_higher"
+          ],
+          "proposed_action": "停用"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "id": "cnn-1",
+      "source": "cnn",
+      "condition": "未见损失上升",
+      "param": "weight_decay",
+      "direction": "up",
+      "risk": "欠拟合",
+      "support": 0,
+      "oppose": 1,
+      "revision": 0,
+      "status": "disabled",
+      "scope": "仅来源模型",
+      "advice": "规避",
+      "lesson": "在父配置基础上将 weight_decay 从 0.001 提高到 0.01，未改善末 epoch 验证准确率，反而使验证损失上升、训练验证准确率差距扩大；该方向未经验证有效。",
+      "applies_when": "若后续在相同或相近配置下复核，应比较完整验证损失曲线及末 epoch 验证准确率；若验证损失仍高于父配置 0.3589 或验证准确率仍不高于 0.868，则维持反驳。",
+      "evidence": [
+        {
+          "model": "cnn",
+          "parent": 1,
+          "round": 2,
+          "delta": -0.005499999999999949,
+          "action": "disable",
+          "analysis": "父配置末 epoch 验证损失为 0.3589173293113708，当前为 0.3638271269798279，方向为上升，差值为 +0.004909797668457061；验证准确率父值为 0.868，当前为 0.8625，下降 0.0055，未达到假设要求的 >0.868。训练与验证准确率绝对差距由 0.0109 扩大到 0.0167，增加 0.0058。triggered 中 accuracy_not_higher 因验证准确率未高于父配置而触发，val_loss_higher 因验证损失高于父配置而触发；两项均与 feedback.verdict 的“反驳”一致。本次仅实际检验了提高 weight_decay 的方向，未检验降低 weight_decay 或其他动作。",
+          "verdict": "反驳",
+          "triggered": [
+            "accuracy_not_higher",
+            "val_loss_higher"
+          ],
+          "proposed_action": "停用"
+        }
+      ]
+    },
+    {
+      "id": "cnn-2",
+      "source": "cnn",
+      "condition": "未见损失上升",
+      "param": "dropout",
+      "direction": "down",
+      "risk": "过拟合",
+      "support": 0,
+      "oppose": 1,
+      "revision": 0,
+      "status": "disabled",
+      "scope": "仅来源模型",
+      "advice": "规避",
+      "lesson": "在所测方向上，将 dropout 从0.2降至0.0虽降低训练损失并提高训练准确率，但验证损失上升、验证准确率下降且泛化差距扩大，说明减少正则化未带来验证收益。",
+      "applies_when": "下次可在相同数据与训练预算下复核 dropout=0.0 的完整验证损失曲线，或增加正则化/调整 weight_decay 后复测；若验证损失仍上升且准确率不高于父配置，则维持规避。",
+      "evidence": [
+        {
+          "model": "cnn",
+          "parent": 1,
+          "round": 3,
+          "delta": -0.0044999999999999485,
+          "action": "disable",
+          "analysis": "父配置末轮验证损失为0.3589，当前为0.3849，方向为上升（+0.0259）；验证准确率父值0.868，当前0.8635，下降0.0045，未高于父配置。训练/验证准确率绝对差距由0.0109扩大到0.0276，差距未缩小。triggered 中 accuracy_not_higher 因验证准确率未高于父配置而触发，val_loss_higher 因验证损失高于父配置而触发；两项均与 feedback.verdict=反驳一致。该试验实际测试的是将 dropout 从0.2降至0.0的方向，结果显示训练损失下降、训练准确率上升，但验证损失上升且验证准确率下降，未支持减少正则化可改善泛化的假设。",
+          "verdict": "反驳",
+          "triggered": [
+            "accuracy_not_higher",
+            "val_loss_higher"
+          ],
+          "proposed_action": "停用"
+        }
+      ]
+    },
+    {
+      "id": "cnn-3",
+      "source": "cnn",
+      "condition": "未见损失上升",
+      "param": "lr",
+      "direction": "down",
+      "risk": "收敛慢",
+      "support": 0,
+      "oppose": 1,
+      "revision": 0,
+      "status": "opposed",
+      "scope": "仅来源模型",
+      "advice": "谨慎复测",
+      "lesson": "将 lr 从 0.001 降至 0.0003 未改善末轮泛化：验证准确率下降且验证损失上升，虽绝对差距缩小，但不足以支持该方向。",
+      "applies_when": "下次可在相同 epoch 预算下复核 val_acc 是否超过 0.868、val_loss 是否不高于 0.3589，并观察训练/验证曲线后期震荡是否减少。",
+      "evidence": [
+        {
+          "model": "cnn",
+          "parent": 1,
+          "round": 4,
+          "delta": -0.034499999999999975,
+          "action": "add",
+          "analysis": "父配置末轮 val_loss=0.3589，当前 val_loss=0.4597，方向为上升（delta=+0.1008）；val_acc 父值 0.868、当前 0.8335，下降 0.0345，未高于父配置，故触发 accuracy_not_higher。绝对差距父值 0.0109、当前 0.0072，缩小 0.0037，abs_gap_not_smaller 未触发。仅 accuracy_not_higher 被触发，反馈判定为反驳。",
+          "verdict": "反驳",
+          "triggered": [
+            "accuracy_not_higher"
+          ],
+          "proposed_action": "修正"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "id": "cnn-1",
+      "source": "cnn",
+      "condition": "未见损失上升",
+      "param": "weight_decay",
+      "direction": "up",
+      "risk": "欠拟合",
+      "support": 0,
+      "oppose": 1,
+      "revision": 0,
+      "status": "disabled",
+      "scope": "仅来源模型",
+      "advice": "规避",
+      "lesson": "在父配置基础上将 weight_decay 从 0.001 提高到 0.01，未改善末 epoch 验证准确率，反而使验证损失上升、训练验证准确率差距扩大；该方向未经验证有效。",
+      "applies_when": "若后续在相同或相近配置下复核，应比较完整验证损失曲线及末 epoch 验证准确率；若验证损失仍高于父配置 0.3589 或验证准确率仍不高于 0.868，则维持反驳。",
+      "evidence": [
+        {
+          "model": "cnn",
+          "parent": 1,
+          "round": 2,
+          "delta": -0.005499999999999949,
+          "action": "disable",
+          "analysis": "父配置末 epoch 验证损失为 0.3589173293113708，当前为 0.3638271269798279，方向为上升，差值为 +0.004909797668457061；验证准确率父值为 0.868，当前为 0.8625，下降 0.0055，未达到假设要求的 >0.868。训练与验证准确率绝对差距由 0.0109 扩大到 0.0167，增加 0.0058。triggered 中 accuracy_not_higher 因验证准确率未高于父配置而触发，val_loss_higher 因验证损失高于父配置而触发；两项均与 feedback.verdict 的“反驳”一致。本次仅实际检验了提高 weight_decay 的方向，未检验降低 weight_decay 或其他动作。",
+          "verdict": "反驳",
+          "triggered": [
+            "accuracy_not_higher",
+            "val_loss_higher"
+          ],
+          "proposed_action": "停用"
+        }
+      ]
+    },
+    {
+      "id": "cnn-2",
+      "source": "cnn",
+      "condition": "未见损失上升",
+      "param": "dropout",
+      "direction": "down",
+      "risk": "过拟合",
+      "support": 0,
+      "oppose": 1,
+      "revision": 0,
+      "status": "disabled",
+      "scope": "仅来源模型",
+      "advice": "规避",
+      "lesson": "在所测方向上，将 dropout 从0.2降至0.0虽降低训练损失并提高训练准确率，但验证损失上升、验证准确率下降且泛化差距扩大，说明减少正则化未带来验证收益。",
+      "applies_when": "下次可在相同数据与训练预算下复核 dropout=0.0 的完整验证损失曲线，或增加正则化/调整 weight_decay 后复测；若验证损失仍上升且准确率不高于父配置，则维持规避。",
+      "evidence": [
+        {
+          "model": "cnn",
+          "parent": 1,
+          "round": 3,
+          "delta": -0.0044999999999999485,
+          "action": "disable",
+          "analysis": "父配置末轮验证损失为0.3589，当前为0.3849，方向为上升（+0.0259）；验证准确率父值0.868，当前0.8635，下降0.0045，未高于父配置。训练/验证准确率绝对差距由0.0109扩大到0.0276，差距未缩小。triggered 中 accuracy_not_higher 因验证准确率未高于父配置而触发，val_loss_higher 因验证损失高于父配置而触发；两项均与 feedback.verdict=反驳一致。该试验实际测试的是将 dropout 从0.2降至0.0的方向，结果显示训练损失下降、训练准确率上升，但验证损失上升且验证准确率下降，未支持减少正则化可改善泛化的假设。",
+          "verdict": "反驳",
+          "triggered": [
+            "accuracy_not_higher",
+            "val_loss_higher"
+          ],
+          "proposed_action": "停用"
+        }
+      ]
+    },
+    {
+      "id": "cnn-3",
+      "source": "cnn",
+      "condition": "未见损失上升",
+      "param": "lr",
+      "direction": "down",
+      "risk": "收敛慢",
+      "support": 0,
+      "oppose": 1,
+      "revision": 0,
+      "status": "opposed",
+      "scope": "仅来源模型",
+      "advice": "谨慎复测",
+      "lesson": "将 lr 从 0.001 降至 0.0003 未改善末轮泛化：验证准确率下降且验证损失上升，虽绝对差距缩小，但不足以支持该方向。",
+      "applies_when": "下次可在相同 epoch 预算下复核 val_acc 是否超过 0.868、val_loss 是否不高于 0.3589，并观察训练/验证曲线后期震荡是否减少。",
+      "evidence": [
+        {
+          "model": "cnn",
+          "parent": 1,
+          "round": 4,
+          "delta": -0.034499999999999975,
+          "action": "add",
+          "analysis": "父配置末轮 val_loss=0.3589，当前 val_loss=0.4597，方向为上升（delta=+0.1008）；val_acc 父值 0.868、当前 0.8335，下降 0.0345，未高于父配置，故触发 accuracy_not_higher。绝对差距父值 0.0109、当前 0.0072，缩小 0.0037，abs_gap_not_smaller 未触发。仅 accuracy_not_higher 被触发，反馈判定为反驳。",
+          "verdict": "反驳",
+          "triggered": [
+            "accuracy_not_higher"
+          ],
+          "proposed_action": "修正"
+        }
+      ]
+    },
+    {
+      "id": "cnn-4",
+      "source": "cnn",
+      "condition": "未见损失上升",
+      "param": "dropout",
+      "direction": "up",
+      "risk": "欠拟合",
+      "support": 0,
+      "oppose": 1,
+      "revision": 0,
+      "status": "disabled",
+      "scope": "仅来源模型",
+      "advice": "规避",
+      "lesson": "将 dropout 从 0.2 提高到 0.4 未改善末轮泛化：验证准确率下降且验证损失上升，虽绝对差距缩小，但不足以支持该方向。",
+      "applies_when": "下次在相同 epoch 预算下复核 val_acc 是否超过 0.868、val_loss 是否不高于 0.3589，并观察训练/验证曲线后期震荡是否减少。",
+      "evidence": [
+        {
+          "model": "cnn",
+          "parent": 1,
+          "round": 5,
+          "delta": -0.01100000000000001,
+          "action": "disable",
+          "analysis": "父配置末 epoch 验证损失为 0.3589，当前为 0.3863，方向为上升（+0.0274）；验证准确率父值 0.868、当前 0.857，下降 0.011，未高于父配置，故触发 accuracy_not_higher。验证损失高于父配置，故触发 val_loss_higher。训练/验证准确率绝对差距由 0.0109 缩小至 0.0026，但该改善不足以抵消准确率与损失两项未达标；本次仅检验 dropout 上调方向，未验证其他动作。",
+          "verdict": "反驳",
+          "triggered": [
+            "accuracy_not_higher",
+            "val_loss_higher"
+          ],
+          "proposed_action": "停用"
+        }
+      ]
+    }
+  ]
+]

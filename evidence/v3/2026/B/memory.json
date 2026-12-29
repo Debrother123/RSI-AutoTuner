@@ -1,0 +1,202 @@
+[
+  [],
+  [],
+  [],
+  [
+    {
+      "id": "cnn-1",
+      "source": "cnn",
+      "condition": "训练准确率领先",
+      "param": "dropout",
+      "direction": "down",
+      "risk": "过拟合",
+      "support": 0,
+      "oppose": 1,
+      "revision": 0,
+      "status": "disabled",
+      "scope": "仅来源模型",
+      "advice": "规避",
+      "lesson": "在父配置训练准确率已领先时，取消dropout会扩大训练-验证差距并抬高验证损失，未提升验证准确率；该方向在本轮被反驳。",
+      "applies_when": "若后续在相同或相近训练预算下复核dropout降低方向，应观察验证损失是否不再上升、验证准确率是否高于0.851且绝对差距不超过0.0068；若预算或数据划分变化则需重新检验。",
+      "evidence": [
+        {
+          "model": "cnn",
+          "parent": 1,
+          "round": 3,
+          "delta": -0.0030000000000000027,
+          "action": "disable",
+          "analysis": "父配置末epoch验证损失0.3947，当前0.4155，方向上升（+0.0209）；验证准确率父0.851、当前0.848，下降0.003，未高于父配置，故触发accuracy_not_higher。训练-验证准确率绝对差距父0.0068、当前0.0286，扩大0.0218，未缩小，故触发abs_gap_not_smaller。训练准确率虽由0.8578升至0.8766，但验证表现未改善，说明降低dropout带来的额外拟合未转化为验证收益。",
+          "verdict": "反驳",
+          "triggered": [
+            "accuracy_not_higher",
+            "abs_gap_not_smaller"
+          ],
+          "proposed_action": "停用"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "id": "cnn-1",
+      "source": "cnn",
+      "condition": "训练准确率领先",
+      "param": "dropout",
+      "direction": "down",
+      "risk": "过拟合",
+      "support": 0,
+      "oppose": 1,
+      "revision": 0,
+      "status": "disabled",
+      "scope": "仅来源模型",
+      "advice": "规避",
+      "lesson": "在父配置训练准确率已领先时，取消dropout会扩大训练-验证差距并抬高验证损失，未提升验证准确率；该方向在本轮被反驳。",
+      "applies_when": "若后续在相同或相近训练预算下复核dropout降低方向，应观察验证损失是否不再上升、验证准确率是否高于0.851且绝对差距不超过0.0068；若预算或数据划分变化则需重新检验。",
+      "evidence": [
+        {
+          "model": "cnn",
+          "parent": 1,
+          "round": 3,
+          "delta": -0.0030000000000000027,
+          "action": "disable",
+          "analysis": "父配置末epoch验证损失0.3947，当前0.4155，方向上升（+0.0209）；验证准确率父0.851、当前0.848，下降0.003，未高于父配置，故触发accuracy_not_higher。训练-验证准确率绝对差距父0.0068、当前0.0286，扩大0.0218，未缩小，故触发abs_gap_not_smaller。训练准确率虽由0.8578升至0.8766，但验证表现未改善，说明降低dropout带来的额外拟合未转化为验证收益。",
+          "verdict": "反驳",
+          "triggered": [
+            "accuracy_not_higher",
+            "abs_gap_not_smaller"
+          ],
+          "proposed_action": "停用"
+        }
+      ]
+    },
+    {
+      "id": "cnn-2",
+      "source": "cnn",
+      "condition": "训练准确率领先",
+      "param": "dropout",
+      "direction": "up",
+      "risk": "欠拟合",
+      "support": 0,
+      "oppose": 1,
+      "revision": 0,
+      "status": "disabled",
+      "scope": "仅来源模型",
+      "advice": "谨慎复测",
+      "lesson": "在该模型与当前预算下，将dropout从0.2提高到0.4未改善验证准确率，且使验证损失上升、训练-验证绝对差距扩大；该方向未获支持。",
+      "applies_when": "下次可在相同父配置与8轮预算下复核dropout=0.4的完整训练/验证曲线；若调整dropout或训练轮数，需重新检验验证准确率是否高于0.851且绝对差距是否小于0.0068。",
+      "evidence": [
+        {
+          "model": "cnn",
+          "parent": 1,
+          "round": 4,
+          "delta": -0.011499999999999955,
+          "action": "disable",
+          "analysis": "父配置末轮验证损失0.3947，当前0.4121，方向为上升（恶化）；验证准确率父0.851、当前0.8395，下降0.0115，未高于父配置，故触发accuracy_not_higher。训练-验证准确率绝对差距父0.0068、当前0.0231，扩大0.0163，未缩小，故触发abs_gap_not_smaller。虽然带符号差距由+0.0068变为-0.0231（验证反超训练），但绝对差距变大，不能视为正则化成功。提高dropout至0.4未提升验证准确率，也未缩小绝对差距，反而使验证损失上升。",
+          "verdict": "反驳",
+          "triggered": [
+            "accuracy_not_higher",
+            "abs_gap_not_smaller"
+          ],
+          "proposed_action": "停用"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "id": "cnn-1",
+      "source": "cnn",
+      "condition": "训练准确率领先",
+      "param": "dropout",
+      "direction": "down",
+      "risk": "过拟合",
+      "support": 0,
+      "oppose": 1,
+      "revision": 0,
+      "status": "disabled",
+      "scope": "仅来源模型",
+      "advice": "规避",
+      "lesson": "在父配置训练准确率已领先时，取消dropout会扩大训练-验证差距并抬高验证损失，未提升验证准确率；该方向在本轮被反驳。",
+      "applies_when": "若后续在相同或相近训练预算下复核dropout降低方向，应观察验证损失是否不再上升、验证准确率是否高于0.851且绝对差距不超过0.0068；若预算或数据划分变化则需重新检验。",
+      "evidence": [
+        {
+          "model": "cnn",
+          "parent": 1,
+          "round": 3,
+          "delta": -0.0030000000000000027,
+          "action": "disable",
+          "analysis": "父配置末epoch验证损失0.3947，当前0.4155，方向上升（+0.0209）；验证准确率父0.851、当前0.848，下降0.003，未高于父配置，故触发accuracy_not_higher。训练-验证准确率绝对差距父0.0068、当前0.0286，扩大0.0218，未缩小，故触发abs_gap_not_smaller。训练准确率虽由0.8578升至0.8766，但验证表现未改善，说明降低dropout带来的额外拟合未转化为验证收益。",
+          "verdict": "反驳",
+          "triggered": [
+            "accuracy_not_higher",
+            "abs_gap_not_smaller"
+          ],
+          "proposed_action": "停用"
+        }
+      ]
+    },
+    {
+      "id": "cnn-2",
+      "source": "cnn",
+      "condition": "训练准确率领先",
+      "param": "dropout",
+      "direction": "up",
+      "risk": "欠拟合",
+      "support": 0,
+      "oppose": 1,
+      "revision": 0,
+      "status": "disabled",
+      "scope": "仅来源模型",
+      "advice": "谨慎复测",
+      "lesson": "在该模型与当前预算下，将dropout从0.2提高到0.4未改善验证准确率，且使验证损失上升、训练-验证绝对差距扩大；该方向未获支持。",
+      "applies_when": "下次可在相同父配置与8轮预算下复核dropout=0.4的完整训练/验证曲线；若调整dropout或训练轮数，需重新检验验证准确率是否高于0.851且绝对差距是否小于0.0068。",
+      "evidence": [
+        {
+          "model": "cnn",
+          "parent": 1,
+          "round": 4,
+          "delta": -0.011499999999999955,
+          "action": "disable",
+          "analysis": "父配置末轮验证损失0.3947，当前0.4121，方向为上升（恶化）；验证准确率父0.851、当前0.8395，下降0.0115，未高于父配置，故触发accuracy_not_higher。训练-验证准确率绝对差距父0.0068、当前0.0231，扩大0.0163，未缩小，故触发abs_gap_not_smaller。虽然带符号差距由+0.0068变为-0.0231（验证反超训练），但绝对差距变大，不能视为正则化成功。提高dropout至0.4未提升验证准确率，也未缩小绝对差距，反而使验证损失上升。",
+          "verdict": "反驳",
+          "triggered": [
+            "accuracy_not_higher",
+            "abs_gap_not_smaller"
+          ],
+          "proposed_action": "停用"
+        }
+      ]
+    },
+    {
+      "id": "cnn-3",
+      "source": "cnn",
+      "condition": "训练准确率领先",
+      "param": "lr",
+      "direction": "down",
+      "risk": "收敛慢",
+      "support": 0,
+      "oppose": 1,
+      "revision": 0,
+      "status": "disabled",
+      "scope": "仅来源模型",
+      "advice": "谨慎复测",
+      "lesson": "在父配置训练准确率领先的条件下，将学习率从 0.001 降至 0.0003 未提升末 epoch 验证准确率，且验证损失上升；绝对差距缩小不足以支持该方向有效。",
+      "applies_when": "若后续在相同模型与数据划分下复核 lr=0.0003，需观察完整训练/验证曲线是否减少后期震荡，并在相同 epoch 预算下比较末 epoch 验证准确率与验证损失；若预算或数据划分变化，应重新检验。",
+      "evidence": [
+        {
+          "model": "cnn",
+          "parent": 1,
+          "round": 5,
+          "delta": -0.03700000000000003,
+          "action": "disable",
+          "analysis": "父配置（round 1）末 epoch 验证损失为 0.3946576114371419，当前配置为 0.47555439342558387，方向为上升（delta +0.08089678198844197）。验证准确率父值 0.851、当前值 0.814，下降 0.037，未高于父配置，因此 triggered 中的 accuracy_not_higher 成立。训练/验证准确率绝对差距由父值 0.0068 缩小到当前值 0.0038（delta -0.003），但这是准确率整体下降下的差距缩小，不能视为泛化改善。降低学习率至 0.0003 的假设被反驳：验证准确率未提升，验证损失反而上升。",
+          "verdict": "反驳",
+          "triggered": [
+            "accuracy_not_higher"
+          ],
+          "proposed_action": "停用"
+        }
+      ]
+    }
+  ]
+]

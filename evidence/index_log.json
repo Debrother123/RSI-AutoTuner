@@ -1,0 +1,72 @@
+[
+  {
+    "arguments": [
+      42,
+      200,
+      100,
+      100
+    ],
+    "index_sha256": "45acd7d5cc7387c56faaebfa266a94e1c7df261e5b1231b888e8f40f68220449",
+    "occurrences": 2
+  },
+  {
+    "arguments": [
+      42,
+      1000,
+      300,
+      500
+    ],
+    "index_sha256": "06cd2bfdd65d6e63a100810981a47d0a05aaf4301688a05ac6948268ed4ef904",
+    "occurrences": 5
+  },
+  {
+    "arguments": [
+      42,
+      10000,
+      2000,
+      0
+    ],
+    "index_sha256": "f2c124c74bfb294b3e2deb23794cede9e0518a96710b167b7f9e98f03073f11f",
+    "occurrences": 1
+  },
+  {
+    "arguments": [
+      123,
+      1000,
+      300,
+      500
+    ],
+    "index_sha256": "aead1fc0bc4a26a19f2fb9fc67d4bde2cc54545759fade4514d8c093bb29ce05",
+    "occurrences": 2
+  },
+  {
+    "arguments": [
+      123,
+      10000,
+      2000,
+      0
+    ],
+    "index_sha256": "32713da632797a55213225868cd7f82f7736f22623f73f47c019cbc5dcff56a1",
+    "occurrences": 1
+  },
+  {
+    "arguments": [
+      2026,
+      1000,
+      300,
+      500
+    ],
+    "index_sha256": "34fc37795dbeb85114a2a88a6c1aca3304cb96af4c34fefd745955b94ebb9b3d",
+    "occurrences": 2
+  },
+  {
+    "arguments": [
+      2026,
+      10000,
+      2000,
+      0
+    ],
+    "index_sha256": "2c4cf93c28e19e3f045c38ce17d6a79eee90730f5f6060d64262f0ee5f0601aa",
+    "occurrences": 1
+  }
+]

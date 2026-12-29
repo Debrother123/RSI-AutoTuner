@@ -1,0 +1,632 @@
+{
+  "ledger_hash": "4aeb54cb6b7f80fdecd96a9276c05d05eda0296dd7a2139286442668327ec31f",
+  "proposals": [
+    {
+      "seed": 42,
+      "arm": "MLP",
+      "round": 2,
+      "call": 1,
+      "offered": [
+        "011",
+        "211",
+        "101",
+        "121",
+        "110",
+        "112"
+      ],
+      "chosen": "112",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 42,
+      "arm": "MLP",
+      "round": 3,
+      "call": 3,
+      "offered": [
+        "012",
+        "212",
+        "102",
+        "122",
+        "110"
+      ],
+      "chosen": "110",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 42,
+      "arm": "MLP",
+      "round": 4,
+      "call": 5,
+      "offered": [
+        "012",
+        "212",
+        "102",
+        "122"
+      ],
+      "chosen": "012",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 42,
+      "arm": "MLP",
+      "round": 5,
+      "call": 7,
+      "offered": [
+        "212",
+        "102",
+        "122"
+      ],
+      "chosen": "102",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 42,
+      "arm": "B",
+      "round": 2,
+      "call": 9,
+      "offered": [
+        "011",
+        "211",
+        "101",
+        "121",
+        "110",
+        "112"
+      ],
+      "chosen": "112",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 42,
+      "arm": "B",
+      "round": 3,
+      "call": 11,
+      "offered": [
+        "012",
+        "212",
+        "102",
+        "122",
+        "110"
+      ],
+      "chosen": "110",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 42,
+      "arm": "B",
+      "round": 4,
+      "call": 13,
+      "offered": [
+        "012",
+        "212",
+        "102",
+        "122"
+      ],
+      "chosen": "012",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 42,
+      "arm": "B",
+      "round": 5,
+      "call": 15,
+      "offered": [
+        "212",
+        "102",
+        "122"
+      ],
+      "chosen": "102",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 42,
+      "arm": "C",
+      "round": 2,
+      "call": 17,
+      "offered": [
+        "011",
+        "211",
+        "101",
+        "121",
+        "110",
+        "112"
+      ],
+      "chosen": "112",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {
+        "mlp-1": "source_only",
+        "mlp-2": "disabled",
+        "mlp-3": "disabled",
+        "mlp-4": "disabled"
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "C",
+      "round": 3,
+      "call": 20,
+      "offered": [
+        "012",
+        "212",
+        "102",
+        "122",
+        "110"
+      ],
+      "chosen": "110",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {
+        "mlp-1": "source_only",
+        "mlp-2": "disabled",
+        "mlp-3": "disabled",
+        "mlp-4": "disabled"
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "C",
+      "round": 4,
+      "call": 22,
+      "offered": [
+        "012",
+        "212",
+        "102",
+        "122"
+      ],
+      "chosen": "012",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {
+        "mlp-1": "source_only",
+        "mlp-2": "disabled",
+        "mlp-3": "disabled",
+        "mlp-4": "disabled"
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "C",
+      "round": 5,
+      "call": 24,
+      "offered": [
+        "212",
+        "102",
+        "122"
+      ],
+      "chosen": "102",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {
+        "mlp-1": "source_only",
+        "mlp-2": "disabled",
+        "mlp-3": "disabled",
+        "mlp-4": "disabled"
+      }
+    },
+    {
+      "seed": 123,
+      "arm": "MLP",
+      "round": 2,
+      "call": 26,
+      "offered": [
+        "011",
+        "211",
+        "101",
+        "121",
+        "110",
+        "112"
+      ],
+      "chosen": "112",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 123,
+      "arm": "MLP",
+      "round": 3,
+      "call": 28,
+      "offered": [
+        "012",
+        "212",
+        "102",
+        "122",
+        "110"
+      ],
+      "chosen": "110",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 123,
+      "arm": "MLP",
+      "round": 4,
+      "call": 30,
+      "offered": [
+        "010",
+        "210",
+        "100",
+        "120"
+      ],
+      "chosen": "100",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 123,
+      "arm": "MLP",
+      "round": 5,
+      "call": 33,
+      "offered": [
+        "000",
+        "200",
+        "120",
+        "101",
+        "102"
+      ],
+      "chosen": "000",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 123,
+      "arm": "B",
+      "round": 2,
+      "call": 35,
+      "offered": [
+        "011",
+        "211",
+        "101",
+        "121",
+        "110",
+        "112"
+      ],
+      "chosen": "112",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 123,
+      "arm": "B",
+      "round": 3,
+      "call": 38,
+      "offered": [
+        "011",
+        "211",
+        "101",
+        "121",
+        "110"
+      ],
+      "chosen": "101",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 123,
+      "arm": "B",
+      "round": 4,
+      "call": 41,
+      "offered": [
+        "011",
+        "211",
+        "121",
+        "110"
+      ],
+      "chosen": "011",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 123,
+      "arm": "B",
+      "round": 5,
+      "call": 43,
+      "offered": [
+        "211",
+        "121",
+        "110"
+      ],
+      "chosen": "121",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 123,
+      "arm": "C",
+      "round": 2,
+      "call": 45,
+      "offered": [
+        "011",
+        "211",
+        "101",
+        "121",
+        "110",
+        "112"
+      ],
+      "chosen": "112",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {
+        "mlp-1": "source_only",
+        "mlp-2": "source_only",
+        "mlp-3": "source_only",
+        "mlp-4": "disabled"
+      }
+    },
+    {
+      "seed": 123,
+      "arm": "C",
+      "round": 3,
+      "call": 48,
+      "offered": [
+        "011",
+        "211",
+        "101",
+        "121",
+        "110"
+      ],
+      "chosen": "110",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {
+        "mlp-1": "source_only",
+        "mlp-2": "source_only",
+        "mlp-3": "source_only",
+        "mlp-4": "disabled"
+      }
+    },
+    {
+      "seed": 123,
+      "arm": "C",
+      "round": 4,
+      "call": 50,
+      "offered": [
+        "011",
+        "211",
+        "101",
+        "121"
+      ],
+      "chosen": "011",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {
+        "mlp-1": "source_only",
+        "mlp-2": "source_only",
+        "mlp-3": "source_only",
+        "mlp-4": "disabled"
+      }
+    },
+    {
+      "seed": 123,
+      "arm": "C",
+      "round": 5,
+      "call": 52,
+      "offered": [
+        "211",
+        "101",
+        "121"
+      ],
+      "chosen": "101",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {
+        "mlp-1": "source_only",
+        "mlp-2": "source_only",
+        "mlp-3": "source_only",
+        "mlp-4": "disabled"
+      }
+    },
+    {
+      "seed": 2026,
+      "arm": "MLP",
+      "round": 2,
+      "call": 54,
+      "offered": [
+        "011",
+        "211",
+        "101",
+        "121",
+        "110",
+        "112"
+      ],
+      "chosen": "112",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 2026,
+      "arm": "MLP",
+      "round": 3,
+      "call": 56,
+      "offered": [
+        "011",
+        "211",
+        "101",
+        "121",
+        "110"
+      ],
+      "chosen": "110",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 2026,
+      "arm": "MLP",
+      "round": 4,
+      "call": 58,
+      "offered": [
+        "010",
+        "210",
+        "100",
+        "120"
+      ],
+      "chosen": "010",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 2026,
+      "arm": "MLP",
+      "round": 5,
+      "call": 60,
+      "offered": [
+        "210",
+        "100",
+        "120"
+      ],
+      "chosen": "100",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 2026,
+      "arm": "B",
+      "round": 2,
+      "call": 62,
+      "offered": [
+        "011",
+        "211",
+        "101",
+        "121",
+        "110",
+        "112"
+      ],
+      "chosen": "112",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 2026,
+      "arm": "B",
+      "round": 3,
+      "call": 64,
+      "offered": [
+        "011",
+        "211",
+        "101",
+        "121",
+        "110"
+      ],
+      "chosen": "101",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 2026,
+      "arm": "B",
+      "round": 4,
+      "call": 66,
+      "offered": [
+        "011",
+        "211",
+        "121",
+        "110"
+      ],
+      "chosen": "121",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 2026,
+      "arm": "B",
+      "round": 5,
+      "call": 68,
+      "offered": [
+        "011",
+        "211",
+        "110"
+      ],
+      "chosen": "011",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {}
+    },
+    {
+      "seed": 2026,
+      "arm": "C",
+      "round": 2,
+      "call": 70,
+      "offered": [
+        "011",
+        "211",
+        "101",
+        "121",
+        "110",
+        "112"
+      ],
+      "chosen": "112",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {
+        "mlp-1": "source_only",
+        "mlp-2": "source_only",
+        "mlp-3": "source_only",
+        "mlp-4": "disabled"
+      }
+    },
+    {
+      "seed": 2026,
+      "arm": "C",
+      "round": 3,
+      "call": 72,
+      "offered": [
+        "011",
+        "211",
+        "101",
+        "121",
+        "110"
+      ],
+      "chosen": "110",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {
+        "mlp-1": "source_only",
+        "mlp-2": "source_only",
+        "mlp-3": "source_only",
+        "mlp-4": "disabled"
+      }
+    },
+    {
+      "seed": 2026,
+      "arm": "C",
+      "round": 4,
+      "call": 75,
+      "offered": [
+        "010",
+        "210",
+        "100",
+        "120"
+      ],
+      "chosen": "100",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {
+        "mlp-1": "source_only",
+        "mlp-2": "source_only",
+        "mlp-3": "source_only",
+        "mlp-4": "disabled"
+      }
+    },
+    {
+      "seed": 2026,
+      "arm": "C",
+      "round": 5,
+      "call": 77,
+      "offered": [
+        "010",
+        "210",
+        "120"
+      ],
+      "chosen": "010",
+      "visible_transfer_ids": [],
+      "excluded_transfer": {
+        "mlp-1": "source_only",
+        "mlp-2": "source_only",
+        "mlp-3": "source_only",
+        "mlp-4": "disabled"
+      }
+    }
+  ],
+  "counts": {
+    "high_offered": 36,
+    "high_chosen": 0,
+    "transfer_visible": 0,
+    "source_only": 28,
+    "disabled": 20
+  }
+}

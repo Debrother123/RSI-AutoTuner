@@ -1,0 +1,22 @@
+{
+  "llm_calls": 563,
+  "api_responses": 563,
+  "tokens": 493652,
+  "token_usage": {
+    "prompt_tokens": 444663,
+    "completion_tokens": 48989,
+    "total_tokens": 493652,
+    "prompt_cache_hit_tokens": 109177
+  },
+  "returned_models": [
+    "deepseek-flash"
+  ],
+  "replayed_answers": 10,
+  "cost": {
+    "usage_peak_yuan": 1.06725108,
+    "unreported_max_yuan": 0.0,
+    "reserved_yuan": 6.508036,
+    "stop_yuan": 9.0
+  },
+  "discarded_before_restart": 4
+}

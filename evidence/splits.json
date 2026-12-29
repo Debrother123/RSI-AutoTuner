@@ -1,0 +1,47 @@
+{
+  "index_files": 14,
+  "unique_splits": 7,
+  "previous_count": 47093,
+  "previous_index_sha256": "d9ed3bc9b7382d3578ccc9ee0f58ed4976fa1700977b38b9faf50afe9b67f23a",
+  "holdout_overlap": 0,
+  "holdout_per_class": 1000,
+  "pool_sizes": {
+    "holdout": 10000,
+    "source_train": 16000,
+    "source_val": 4000,
+    "target_train": 24000,
+    "target_val": 6000
+  },
+  "source": {
+    "unique_samples": 19441,
+    "old_overlap": 18353,
+    "train": {
+      "pairs": 6,
+      "minimum": 6203,
+      "maximum": 6276,
+      "mean": 6247.833333333333
+    },
+    "validation": {
+      "pairs": 6,
+      "minimum": 966,
+      "maximum": 1006,
+      "mean": 988.5
+    }
+  },
+  "target": {
+    "unique_samples": 29912,
+    "old_overlap": 28141,
+    "train": {
+      "pairs": 66,
+      "minimum": 4072,
+      "maximum": 4293,
+      "mean": 4167.484848484848
+    },
+    "validation": {
+      "pairs": 66,
+      "minimum": 623,
+      "maximum": 715,
+      "mean": 669.1515151515151
+    }
+  }
+}
